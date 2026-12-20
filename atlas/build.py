@@ -70,7 +70,19 @@ for label,stats in checks_v.items():
  rows=[r for r in checks.values() if label=='All' or r['type']==label]
  assert len(rows)==stats[0]
  assert abs(stats[4]-sum(abs(float(r['angular_pts_of_32'])-float(r['predicted_median'])) for r in rows)/len(rows))<.001
-payload=dict(rows=d,validation=checks_v,snow=table('../research/transfer.csv'))
+vt=load('virginia.json')
+ref=load('reference.json')
+for sport,count in dict(hockey=78,whitewater=47,bicycle=323,equestrian=58,snowsport=60).items()|{('varsity-football',40)}:
+ records=vt[sport]
+ assert len(records)==count==len(ref['map'][sport])
+ assert [r[3] for r in records]==list(range(1,count+1))
+ assert len(set(r[0] for r in records))==count
+ assert all(0<=r[1]<=5 and r[2]>=0 for r in records)
+ assert all(r[2]<=s[2] and r[1]>=s[1] for r,s in zip(records,records[1:]))
+assert len(ref['batches'])==28
+assert sum(i is not None for group in ref['map'].values() for i in group)==604
+assert len(table('crosscheck.csv'))==29
+payload=dict(vt=vt,ref=ref,match=table('crosscheck.csv'),rho=load('correlations.json'),rows=d,validation=checks_v,snow=table('../research/transfer.csv'))
 page=(root/'index.html').read_text().replace('/*DATA*/',json.dumps(payload,allow_nan=False,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('/*SCRIPT*/',(root/'app.js').read_text())
 assert 'mean_proxy_pct' not in page and '/*DATA*/' not in page
 (site/'index.html').write_text(page)

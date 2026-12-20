@@ -15,11 +15,11 @@ with sync_playwright() as pw:
     assert p.evaluate('document.body.scrollWidth')<=size
     if size==1280:p.screenshot(path='/tmp/rink-home.png')
     p.click('#reset');assert p.locator('#count').inner_text().startswith('337 entries')
-    p.fill('#search','S1 Lifer');assert p.locator('.row').count()==1
-    p.click('.row summary');p.click('[data-id]');p.click('#compare')
-    assert p.locator('.row').count()==1
+    p.fill('#search','S1 Lifer');assert p.locator('#rows .row').count()==1
+    p.click('#rows .row summary');p.click('[data-id]');p.click('#compare')
+    assert p.locator('#rows .row').count()==1
     p.select_option('#fall',index=0);p.select_option('#deck',index=1);p.select_option('#metric',index=1)
-    assert 'rad/s²' in p.locator('.num').first.inner_text()
+    assert 'rad/s²' in p.locator('#rows .num').first.inner_text()
     p.click('#rear');assert p.locator('#count').inner_text().startswith('30 entries')
     p.click('#next');p.click('#prev')
     p.select_option('#cohort',label='All')
@@ -28,13 +28,17 @@ with sync_playwright() as pw:
     with p.expect_download() as down:p.click('#csv')
     import csv
     assert len(list(csv.reader(open(down.value.path()))))==1256
-    p.fill('#search','agv k6');p.click('.row summary')
+    p.fill('#search','agv k6');p.click('#rows .row summary')
     assert '275' in p.locator('.extra').first.inner_text()
     assert p.evaluate('document.body.scrollWidth')<=size
-    p.fill('#search','Everlast');assert 'No simulation' in p.locator('.row').first.inner_text()
+    p.fill('#search','Everlast');assert 'No simulation' in p.locator('#rows .row').first.inner_text()
     p.click('#reset')
     for s in p.locator('#sport option').all_text_contents()[1:]:
         p.select_option('#sport',label=s)
-        assert p.locator('.row').count()
+        assert p.locator('#rows .row').count()
+    p.fill("#vtq","re-akt");assert p.locator("#vtn").inner_text().startswith("13 records")
+    for g in ["whitewater","snowsport","varsity-football","bicycle","equestrian","hockey"]:
+        p.select_option("#vtgroup",value=g);p.click("#vtrows summary");assert "Reference group" in p.locator("#vtrows .extra").first.inner_text()
+        assert p.evaluate("document.body.scrollWidth")<=size
     assert not errors,errors
     p.close()

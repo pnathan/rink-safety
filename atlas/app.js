@@ -66,3 +66,31 @@ $('snow').innerHTML=table(['Model','Metric','Observed','Predicted','Error'],DB.s
 let ms=rows.filter(r=>r.bench?.length)
 $('moto').textContent='At 8.5 m/s, '+ms.filter(r=>r.bench[2][2]>275).length+' of '+ms.length+' simulated medians exceed 275 g. This systematic mismatch prevents using these rows as helmet performance estimates.'
 plot();render()
+
+const vtNames={hockey:'Ice hockey',bicycle:'Cycling',equestrian:'Equestrian',snowsport:'Snow sports',whitewater:'Whitewater','varsity-football':'Varsity football'}
+for(let key in vtNames)$('vtgroup').add(new Option(vtNames[key]+' · '+DB.vt[key].length,key))
+let vtPage=0,vtRows=[]
+function lab(){
+ const key=$('vtgroup').value,q=norm($('vtq').value)
+ $('vtlink').href='https://helmet.beam.vt.edu/'+key+'-helmet-ratings.html'
+ vtRows=DB.vt[key].filter(r=>norm(r[0]).includes(q))
+ const pages=Math.max(1,Math.ceil(vtRows.length/8))
+ vtPage=Math.min(Math.max(0,vtPage),pages-1)
+ $('vtn').textContent=vtRows.length+' records · select a lab row to see a shared simulation and its input assumptions.'
+ $('vtrows').innerHTML=vtRows.slice(vtPage*8,vtPage*8+8).map(([name,stars,score,rank,lbs])=>{
+   let id=DB.ref.map[key][rank-1],r=DB.ref.batches[id],body='No compatible shell model.'
+   if(r){
+      let [k,m,slip]=r.signature,[lo,hi,a,b,c,d]=DB.ref.families[k]
+      body='<b>Reference group '+(id+1)+' · shared assumptions only</b><p>This is a family sensitivity test. It is not an individual prediction for '+esc(name)+'. '+(lbs?lbs+' lb listed with facemask ('+m+' g)':lo+'–'+hi+' g assumed')+' · '+a+'–'+b+' mm effective depth · '+c+'–'+d+' MPa · '+(slip?'slip':'standard shear')+' assumption.</p><div class="scroll">'+table(['Case','Linear g','Pitch rad/s²','Stop share'],r.sim.map((v,j)=>[['Drop · stiff','Drop · resilient','Pivot · stiff','Pivot · resilient'][j],...v.slice(0,2).map(x=>rnd(x[1])+' ('+range(x)+')'),pct(v[5])]))+'</div>'
+   }
+   return '<details class="row"><summary><b>'+esc(name)+'</b><span>Rank '+rank+' · '+stars+' / 5 stars</span><span class="num">STAR '+score.toFixed(2)+'</span></summary><div class="extra">'+body+'</div></details>'
+ }).join('')||'No matching record in this series.'
+ $('vtpage').textContent='Page '+(vtPage+1)+' / '+pages;$('vtprev').disabled=!vtPage;$('vtnext').disabled=vtPage===pages-1
+}
+$('vtq').oninput=()=>{vtPage=0;lab()}
+$('vtgroup').oninput=()=>{$('vtq').value='';vtPage=0;lab()}
+for(let k of ['vtprev','vtnext'])$(k).onclick=()=>{vtPage+=k==='vtprev'?-1:1;lab();$('vtn').scrollIntoView()}
+$('vtexport').onclick=()=>{let key=$('vtgroup').value;save(key+'-ratings',[['lab_protocol','name','stars','STAR','rank','configuration_lbs','shared_group','source'],...vtRows.map(([n,s,v,r,m])=>[key,n,s,v,r,m,DB.ref.map[key][r-1]==null?'':DB.ref.map[key][r-1]+1,$('vtlink').href])])}
+$('matches').onclick=()=>save('cross-lab',[Object.keys(DB.match[0]),...DB.match.map(r=>Object.values(r))])
+$('cor').innerHTML=table(['Compared with VT bicycle STAR','ρ','95% interval'],DB.rho.map(([r,l,h],i)=>[['Reversed NSW total','Drop · g','Drop · pitch','Pivot · g','Pivot · pitch'][i],r,l+' to '+h]))
+lab()

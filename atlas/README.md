@@ -40,3 +40,24 @@ step.json preserves the discontinuous allocation in rank/mechanics.cpp. For new.
 check.py uses angularBefore from nsw/model.py, before weighting with angular points. Its earlier implementation is a simplified moving-plate surrogate, not a faithful three-axis reproduction of both NSW sites. NSW standard points influence the selected liner, so only the angular response is withheld. The angular score is bounded at 32, producing ties. The full-face median is constant and no rank correlation can be computed. Confidence limits are percentile bootstraps over records with 3000 resamples, seed 709. Related builds may not be independent. The baseline for each row is the median of the other measured scores in the displayed cohort. Validation does not carry over to a different solver or endpoint automatically.
 
 The archived historical screen used a mixture of assumptions. Do not use its percentages as clinical estimates. Mechanical measurements, simulation results and certification for a particular activity are separate questions.
+
+## Separate laboratory index
+
+virginia.json is a snapshot of numeric results collected on December 20, 2026 from the indexed text of the Virginia Tech Helmet Lab tables. Each row is [model, stars, STAR score, position, optional football configuration pounds]. These are historical test configurations and may not match current stock. No laboratory ratings are pooled across sports. Each row was taken from a complete model statement with matching table size. The build checks each series for unique names, consecutive ranks, score ordering and star ordering. These checks cannot catch every possible transcription error. Verify the exact variant on the original site.
+
+* https://helmet.beam.vt.edu/hockey-helmet-ratings.html
+* https://helmet.beam.vt.edu/whitewater-helmet-ratings.html
+* https://helmet.beam.vt.edu/snowsport-helmet-ratings.html
+* https://helmet.beam.vt.edu/equestrian-helmet-ratings.html
+* https://helmet.beam.vt.edu/bicycle-helmet-ratings.html
+* https://helmet.beam.vt.edu/varsity-football-helmet-ratings.html
+
+To regenerate the sensitivity groups and matched analysis from the saved input snapshot after restoration, run
+
+    OPENBLAS_NUM_THREADS=1 python atlas/reference.py
+    python atlas/crosscheck.py
+    python atlas/build.py
+
+Reference.py (lowercase filename) maps by sport, explicit MIPS label and varsity configuration mass. It deliberately does not infer a mechanical property from the STAR score. A group number identifies an identical run shared by many records. Use the upper atlas for the more detailed evidence where available. The sports lab index is counted separately because names and builds overlap with the atlas. Two atypical head coverings are inventory only.
+
+crosscheck.py joins normalized alphanumeric names across adult NSW and VT bicycle records. The comparison uses only the named NSW entries and their archived stiff-floor medians. It never uses the family placeholders or old clinical scores. Cross-lab agreement is a plausibility check only. Score distributions reflect distinct protocols. Matched names may still refer to different revisions and sizes.
