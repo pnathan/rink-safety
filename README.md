@@ -13,3 +13,9 @@ Run `python restore.py` with Python 3.12. This joins the 18 binary parts, verifi
 Run `cd restored && bash rebuild.sh` for the legacy screen or `cd restored/validation && python audit.py` from the checkout for the validation audit. Install requirements.txt first. Use the extracted baseline for historical reproduction. New research is maintained separately from the frozen archive.
 
 See [current validation results](research/README.md) for liner classification and withheld rear-speed tests.
+
+## Current report
+
+[Rear impact atlas and GitHub Pages instructions](atlas/README.md) · [NSW withheld angular results](atlas/holdout.csv) · [New input catalog](atlas/catalog.json)
+
+The historical rankings remain withdrawn. The skate subset did worse than a leave-one-out median baseline. Do not infer a 5% injury threshold from the charts.
