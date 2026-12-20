@@ -14,6 +14,9 @@ def summary(s):
 d=[]
 old=json.loads((src/'rank/results.json').read_text())
 assert len(old)==241
+corrected=load("../review/corrected.json")
+for i,r in enumerate(old):
+ for scenario,q in zip(r[4],corrected[str(i)],strict=True):scenario[3:5]=q
 nsw={v['url']:v for v in json.loads((src/'rank/catalog.json').read_text())}
 checks={v['source']:v for v in table('holdout.csv')}
 for i,(n,c,t,u,y) in enumerate(old):
@@ -87,3 +90,6 @@ page=(root/'index.html').read_text().replace('/*DATA*/',json.dumps(payload,allow
 assert 'mean_proxy_pct' not in page and '/*DATA*/' not in page
 (site/'index.html').write_text(page)
 print(len(d),'entries',len(set(r['s'] for r in d)),'groups',Counter(r['c'] for r in d))
+import runpy
+runpy.run_path(str(root.parent/'review/build.py'))
+(site/'review.html').write_bytes((root.parent/'review/Review.html').read_bytes())

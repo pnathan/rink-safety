@@ -60,7 +60,7 @@ def summary(x):
 def continuous():
  # Change only this run. Keep the historical solver and its replay intact.
  import subprocess,tempfile,ctypes as ct,rink
- src=(root.parent/'rank/mechanics.cpp').read_text()
+ src=(Path(rink.__file__).parent/'mechanics.cpp').read_text()
  assert src.count('M>1.4?.04:.16*M')==1
  src=src.replace('M>1.4?.04:.16*M','min(.16*M,.040)')
  with tempfile.TemporaryDirectory() as d:
