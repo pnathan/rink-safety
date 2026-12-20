@@ -1,0 +1,46 @@
+name: Rink research pages
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Deploy the public research summary to GitHub Pages
+        default: false
+  push:
+    branches: [main]
+    paths: ['atlas/**', 'research/**', 'restore.py', 'archives/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python restore.py
+      - run: python atlas/build.py
+      - run: node --check atlas/app.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
