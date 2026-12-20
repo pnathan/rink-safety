@@ -93,3 +93,5 @@ print(len(d),'entries',len(set(r['s'] for r in d)),'groups',Counter(r['c'] for r
 import runpy
 runpy.run_path(str(root.parent/'review/build.py'))
 (site/'review.html').write_bytes((root.parent/'review/Review.html').read_bytes())
+runpy.run_path(str(root.parent/'bare/build.py'))
+(site/'bare.html').write_bytes((root.parent/'bare/Bare-head.html').read_bytes())
