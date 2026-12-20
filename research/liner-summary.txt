@@ -1,0 +1,6 @@
+0 g rho mixed/matched, MAE mixed/matched/sport median 0.221 0.259 30.279 30.686 10.25
+0 krad_s2 rho mixed/matched, MAE mixed/matched/sport median -0.102 0.731 3.471 2.582 1.975
+0 rad_s rho mixed/matched, MAE mixed/matched/sport median 0.154 0.133 5.554 5.544 6.617
+1 g rho mixed/matched, MAE mixed/matched/sport median 0.171 0.171 13.376 13.314 8.147
+1 krad_s2 rho mixed/matched, MAE mixed/matched/sport median 0.293 0.457 1.806 2.104 1.439
+1 rad_s rho mixed/matched, MAE mixed/matched/sport median -0.364 -0.489 4.453 4.149 3.26
