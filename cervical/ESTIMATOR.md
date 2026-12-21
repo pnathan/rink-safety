@@ -1,6 +1,6 @@
 # How well does a slower test predict a faster one?
 
-[Interactive inventory](Screen.html) · [Paired model results](comparison.csv) · [33 lab pairs](bench-audit.csv) · [Two-speed runs](two-speed.csv) · [Prior study](SCREEN.md)
+[Interactive inventory](../_site/Screen.html) · [Paired model results](comparison.csv) · [33 lab pairs](bench-audit.csv) · [Two-speed runs](two-speed.csv) · [Prior study](SCREEN.md)
 
 **Use the plateau model to explore direct rear loading.** Simple speed scaling remains an equally useful check on peak linear acceleration within a fixed apparatus. Neither validates a change of apparatus to a hardwood floor. The experiment cannot resolve concussion risk, material properties, rotational performance or certification.
 

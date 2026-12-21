@@ -291,21 +291,13 @@ mask has no assumed rear protection, so both scenarios reduce to bare
 contact. These stand-ins imply neither physical fit nor actual material
 properties. The adult comparison excludes all 33.</p>
 <h2 id="reproduce-and-audit">Reproduce and audit</h2>
-<p>From the repository root, generate the site with the pinned CSVs. The
-older archive builder uses Python 3.12 for extraction and page assembly.
-The new solver and numeric summaries are C++20. Node 20+ assembles the
-current website.</p>
-<pre><code>python restore.py
-python atlas/build.py
-node --check atlas/site.js
-python -m http.server --directory _site 8080</code></pre>
-<p>The full compiled site is portable. Extract the entire delivery ZIP
-before opening index.html. For a UI smoke test install Playwright and
-set CHROME to the local Chromium executable, then run node
-atlas/site-test.cjs. The GitHub Pages workflow builds on atlas pushes.
-Public deployment requires a separate manual dispatch with Publish
-enabled and Pages configured. Review source redistribution and
-visibility before publishing.</p>
+<p>From the repository root, build the site from committed research
+tables with C++20 and GNU Make.</p>
+<pre><code>make site</code></pre>
+<p>Open <code>_site/index.html</code> in a browser. For a UI smoke test,
+install Playwright and run
+<code>CHROME=/path/to/chromium node atlas/site-test.cjs</code>. GitHub
+Pages publishes on pushes to <code>main</code>.</p>
 <p>To rerun the current experiment use Linux x86-64, GNU Make, GCC with
 OpenMP and MuJoCo 4.2.0. Use a clean working copy since outputs are
 overwritten.</p>
@@ -313,14 +305,14 @@ overwritten.</p>
 export MUJOCO=/opt/mujoco
 make rotation-pass
 cd ..
-node atlas/site.mjs</code></pre>
+make site</code></pre>
 <p>The committed plateau/fits.csv and screen.tsv are required. To
 regenerate normal fits, run make inventory-pass first from cervical.
-Then regenerate the rotation outputs. The site assembly script checks
-joins and fixed-interface agreement. For the handoff HTML use pandoc
+Then regenerate the rotation outputs. The site checks joins and
+fixed-interface agreement. For the handoff HTML use pandoc
 cervical/HANDOFF.md -s –metadata title=‘Rink Safety’ -o
-cervical/handoff.html. The older archive remains at archive.html in the
-build.</p>
+cervical/handoff.html. The historical atlas is available at archive.html
+in the build.</p>
 <p>Join inventory.json to rotation-summary.csv and records.csv by key.
 In records.csv draw 1 marks the two fresh integrations. Other draws
 cover the supplemental records only. For standard profiles join

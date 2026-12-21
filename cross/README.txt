@@ -1,1 +1,0 @@
-Run python run.py then python analyze.py then python build.py in this directory on Linux with g++, Python 3.12, scipy and numpy. The included 0.npz and 1.npz allow skipping run.py. Lab JSON rows are sport (0 cycling, 1 equestrian), name, normal g values, angled B (g, krad/s², rad/s). See HTML methods. Only profile and calc plus dependencies from the original study are used.

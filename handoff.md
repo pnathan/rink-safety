@@ -15,23 +15,20 @@ Baseline commit `a35c5e60`. The [engineering notes](cervical/HANDOFF.md) cover t
 
 ## Rebuild from a clean checkout
 
-The site can be assembled from committed results without rerunning the simulation. Use Python 3.12 for the legacy archive and Node 20+ for the current site. From the repository root run
+Build the site from committed results with C++20 and GNU Make. From the repository root run
 
 ```sh
-python restore.py
-python atlas/build.py
-node --check atlas/site.js
-python -m http.server --directory _site 8080
+make site
 ```
 
-Open [the local site](http://localhost:8080/). With Playwright installed, run `CHROME=/path/to/chromium node atlas/site-test.cjs`. The smoke test exercises mobile and desktop layouts, comparison, search, the validation table and the 943-row CSV export.
+Open the generated `_site/index.html`. With Playwright installed, run `CHROME=/path/to/chromium node atlas/site-test.cjs`. The smoke test exercises mobile and desktop layouts, comparison, search, the validation table and the 943-row CSV export.
 
 For numerical work use Linux x86-64, C++20, GCC with OpenMP, GNU Make and MuJoCo 4.2.0. Use a fresh worktree because these commands overwrite generated tables.
 
 ```sh
 export MUJOCO=/opt/mujoco
 make -C cervical rotation-pass
-node atlas/site.mjs
+make site
 git diff --stat
 ```
 
@@ -57,4 +54,4 @@ This uses the committed normal fits. If changing normal contact or its inputs, f
 
 ## Delivery
 
-The [Pages workflow](.github/workflows/pages.yml) builds the site on matching pushes. Changes confined to the solver or this document do not trigger that workflow. Use a manual run with Publish disabled to verify the build. Publication is a separate manual action. Review public visibility and source redistribution before enabling it.
+The [Pages workflow](.github/workflows/pages.yml) builds on pull requests to `main` and publishes after pushes to `main`.

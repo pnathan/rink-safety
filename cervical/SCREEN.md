@@ -2,7 +2,7 @@ Current results are in [ESTIMATOR.md](ESTIMATOR.md). This page documents the ear
 
 # Rear fall inventory audit
 
-[Interactive page](Screen.html) · [Input catalog](inventory.json) · [Summary](summary.csv) · [All coupled runs](screen-runs.csv) · [Underlying equations](MODEL.md) · [Validation](Comparison.md)
+[Interactive page](../_site/Screen.html) · [Input catalog](inventory.json) · [Summary](summary.csv) · [All coupled runs](screen-runs.csv) · [Underlying equations](MODEL.md) · [Validation](Comparison.md)
 
 Download the HTML and open locally. Data are embedded. The Pages build links it from the main atlas. No dates, names or health information about an individual are needed for this comparison.
 
@@ -40,17 +40,17 @@ The seven fitted rows use [impact.hpp](impact.hpp) and [screen.cpp](screen.cpp).
 
 For the other 903 rows, use bisection to match the earlier stiff-floor vertical median at 5.82 m/s in the isolated model. The brackets reproduce the archive's lower and upper scenarios. This intentionally collapses geometry, earlier neck coupling, liner, filtering and floor assumptions to one effective response. Matching the earlier output is circular as validation. It may double-count neck and floor contributions once coupled. The earlier cohorts use different assumptions. A generic force law is especially weak for air cushions and shell or slip technologies. No pressure evolution, deployment reliability, relative MIPS motion or product-specific rotational calibration is simulated here.
 
-The full articulated solver uses the central K, helmet mass and assumed stand-off. See [inventory.mjs](inventory.mjs) for mass precedence and thickness defaults. Listed weights may include accessories. Assumed depths are proxies for radial clearance. The same three ram helmets previously used 20 and 30 mm across 24 draws. Here all three use 25 mm and four draws for consistent screening. Use the earlier comparison for their wider sensitivity study.
+The full articulated solver uses the central K, helmet mass and assumed stand-off. Mass source and assumed depth are recorded in the pinned [inventory](inventory.json). The original [input derivation](https://github.com/pnathan/rink-safety/blob/547674cb61a79f1947a23babb8305f748485f36f/cervical/inventory.mjs) documents mass precedence and thickness defaults. Listed weights may include accessories. Assumed depths are proxies for radial clearance. The same three ram helmets previously used 20 and 30 mm across 24 draws. Here all three use 25 mm and four draws for consistent screening. Use the earlier comparison for their wider sensitivity study.
 
 Each unique triple is solved once for draws 0, 3, 6 and 9 from anatomy.csv, both straight and twisting. The 225 lb articulated body uses the late reflex profile without arm arrest, the nominal wood mode and the primary (24,6,8) neck parameters. The head follows its ellipsoid support shifted down by the added clearance. See [fall.hpp](fall.hpp) and [Comparison.md](Comparison.md). Each column summarizes its own loaded-contact peak. Min–max intervals cover only these eight runs at central K. They omit model-form uncertainty, unknown fit and the spread in K. They are not confidence intervals. The angular peak is particularly sensitive to the assumed interface. No injury classifier is run.
 
 ## Reproduction
 
-Use C++20 with OpenMP, GNU Make, MuJoCo 4.2.0 and Node for page assembly. From this directory with the committed tables run
+Use C++20 with OpenMP, GNU Make, MuJoCo 4.2.0. From this directory with the committed tables run
 
     export MUJOCO=/opt/mujoco
     make inventory-pass
 
-To rebuild only the presentation from frozen results run node render.mjs. For browser tests install Playwright and use CHROME=/path/to/chromium node test-screen.cjs. To re-extract the two frozen input files from an existing atlas build run node inventory.mjs first. The extraction consumes the legacy atlas payload and atlas/new.json. The archive itself has separate historical dependencies. Numerical work in this pass is native C++.
+To rebuild the presentation from frozen results run `make site` from the repository root. For browser tests install Playwright and run `CHROME=/path/to/chromium node cervical/test-screen.cjs` from the root.
 
 screen.tsv columns in order are key, fit code, grams, assumed millimeters, and three earlier drop g estimates. Codes 1–3 are ram, 4–7 are flat and 0 denotes transfer. Match inventory.json to fits.csv and summary.csv by key. Join screen-runs.csv by profile. Profiles are zero-based and may be shared. The fit check columns are zero placeholders for transferred entries. Excluded records have no numerical row.
