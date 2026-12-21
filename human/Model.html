@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mechanical specification</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Mechanical specification</h1>
+</header>
+<h1
+id="articulated-falls-indirect-loading-and-brain-deformation">Articulated
+falls, indirect loading and brain deformation</h1>
+<h2 id="1-question-and-scope">1. Question and scope</h2>
+<p>A barefoot-equivalent standing height of 1.727 m and total system
+mass of 225 lb (102.058 kg including modeled skates) define a reference
+skater. How much rotational loading can the brain experience if a body
+lands and the head never makes contact? Which results survive plausible
+changes in neck mechanics? A mechanical simulation cannot by itself
+determine whether an individual sustained a clinical concussion.</p>
+<p>There are three distinct experiments.</p>
+<ol type="1">
+<li><strong>Ordinary plane.</strong> Let the entire body fall. Head
+contact is enabled. If the head remains above the floor, this is a
+naturally avoided head impact in the simulation.</li>
+<li><strong>Recess.</strong> Give the head a virtual opening with
+unlimited clearance while preserving all other ground contacts. This is
+a counterfactual body-only impact, including subsequent recoil. A
+negative minimum head height measures how far it would extend into that
+opening. No catcher, head restraint, fictitious upward force or imposed
+skull trajectory is used. It is physically different from avoiding
+contact on flat ground.</li>
+<li><strong>Sled.</strong> Reconstruct a mild published trunk
+perturbation without a head restraint, independently of the fall solver.
+Use it to constrain the passive sagittal joint. Do not equate a seated
+rear impact with a rink fall.</li>
+</ol>
+<p>The reference cases have no arm catch. Shoulder and pelvic impact can
+precede the head. The earlier head-first scenario that excluded all
+torso arrest used prescribed initial impact states and is archived
+separately. Results across these experiments cannot be interpreted as
+matched helmet attenuation ratios. No human should attempt to reproduce
+the scenarios.</p>
+<h2 id="2-traceability">2. Traceability</h2>
+<p>The executable in this directory uses C++20 and MuJoCo 4.2.0. Angles
+are in radians unless explicitly labeled. Internal units are kg, m, s,
+N, N m, Pa and Pa s. Spatial vectors are right-handed with world x
+anterior at neutral, y left and z vertical upward. Skull-local x, y, z
+rotations correspond to coronal, sagittal and axial motion. Positive
+pitch flexes the neck. Reference gravity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.80665</mn></mrow><annotation encoding="application/x-tex">g=9.80665</annotation></semantics></math>
+m/s².</p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Definition</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mass, joint frames, ground proxies</td>
+<td>Sections 3–4</td>
+<td>body.xml and Motion in fall.hpp</td>
+</tr>
+<tr class="even">
+<td>Muscle and passive moments</td>
+<td>Section 5</td>
+<td>neck.hpp and simulate in fall.hpp</td>
+</tr>
+<tr class="odd">
+<td>Independent neck calibration</td>
+<td>Section 6</td>
+<td>Curve, sled and fitNeck in neck.hpp</td>
+</tr>
+<tr class="even">
+<td>Skull and floor</td>
+<td>Section 7</td>
+<td>simulate and Deck in fall.hpp</td>
+</tr>
+<tr class="odd">
+<td>Brain mechanics</td>
+<td>Sections 8–9</td>
+<td>Brain and pulse in tissue.hpp</td>
+</tr>
+<tr class="even">
+<td>Trials and checks</td>
+<td>Sections 10–11</td>
+<td>main.cpp, report.hpp and CSV outputs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-generalized-mechanics">3. Generalized mechanics</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+contain the floating pelvic position and unit quaternion, then the joint
+angles. Generalized velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+uses a three-component angular velocity for the pelvis. The 19 position
+coordinates represent 18 velocity degrees of freedom. In MuJoCo
+notation,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>u</mi><mo accent="true">̇</mo></mover><mo>+</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>τ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msub><mi>τ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><msubsup><mi>J</mi><mi>b</mi><mi>T</mi></msubsup><msub><mi>λ</mi><mi>b</mi></msub><mo>+</mo><msubsup><mi>J</mi><mi>h</mi><mi>T</mi></msubsup><msub><mi>F</mi><mi>h</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\dot q = H(q)u,\qquad
+M(q)\dot u+b(q,u)=\tau_{\mathrm{passive}}+\tau_{\mathrm{active}}
++J_b^T\lambda_b+J_h^TF_h .
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+is the quaternion kinematic map.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+is the joint-space inertia assembled from the rigid bodies.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+includes gravity, centrifugal and Coriolis terms.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>b</mi></msub><annotation encoding="application/x-tex">J_b</annotation></semantics></math>
+maps generalized velocity to body contacts and joint limits.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>h</mi></msub><annotation encoding="application/x-tex">J_h</annotation></semantics></math>
+maps it to the material point on the head. Internal joint moments
+generate reactions through the articulated equations. There is no
+prescribed head velocity after release. Relative brain motion is driven
+one way from the skull. Brain mass and inertia are already included in
+the head.</p>
+<p>The integrator is MuJoCo Euler with its implicit joint damping, split
+at mj_step1 and mj_step2 to add state-dependent forces. Body contacts
+and limits use the pinned engine's regularized unilateral constraint
+solver. More explicitly, with zero-force acceleration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>0</mn></msub><annotation encoding="application/x-tex">a_0</annotation></semantics></math>
+and active constraint Jacobian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>,
+the dual contact problem has the form</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>λ</mi><mo>∈</mo><mi>𝒦</mi></mrow></munder><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>λ</mi><mi>T</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><msup><mi>M</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>J</mi><mi>T</mi></msup><mo>+</mo><msub><mi>R</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><msub><mi>a</mi><mn>0</mn></msub><mo>−</mo><msub><mi>a</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_{\lambda\in\mathcal K}
+\tfrac12\lambda^T(JM^{-1}J^T+R_c)\lambda+
+(Ja_0-a_{\mathrm{ref}})^T\lambda .
+</annotation></semantics></math></p>
+<p>The admissible cone
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒦</mi><annotation encoding="application/x-tex">\mathcal K</annotation></semantics></math>
+imposes unilateral normals and pyramidal friction.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>c</mi></msub><annotation encoding="application/x-tex">R_c</annotation></semantics></math>
+is the solver's impedance regularizer and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">a_{\mathrm{ref}}</annotation></semantics></math>
+its spring-damper reference acceleration. The XML, version and overrides
+are part of the specification. The ground and body geoms have contact
+dimension 3, impedance parameters 0.6, 0.88, 0.02 and damping ratio 1.
+Body time constants are 6, 8 and 21 ms for rigid, wood and mat. The
+skate time constant is 4 ms with higher contact priority. Sliding
+friction is 0.45 for body and 0.025 for skate contacts. The body uses
+spheres against a plane. Geom masks disable self-collision. This omits
+self-bracing, soft tissue detail and wheel steering. Body compliance and
+the head's local deck oscillator are separate approximations. No wave
+propagates between them.</p>
+<h3 id="segment-ledger">Segment ledger</h3>
+<p>The canonical positions, local diagonal inertias and limit settings
+are stored literally in body.xml. Left and right thigh masses are 12 kg
+each, shanks 5 kg each, skate plus foot 2 kg each. Thigh and shank
+lengths are 425 and 420 mm. Ankle neutral height is 110 mm. The 43 kg
+torso includes the arms. The pelvis absorbs the head mass variation,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>p</mi></msub><mo>=</mo><mn>225</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.45359237</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>38</mn><mo>−</mo><mn>43</mn><mo>−</mo><msub><mi>m</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">m_p=225(0.45359237)-38-43-m_h</annotation></semantics></math>.
+Pelvic inertia is fixed. Hip, knee and ankle are one-axis pitch hinges
+on each side. The torso has pitch, lateral bend and twist at 120 mm
+above the pelvic origin. The head center is a further 537 mm above the
+torso origin, with a three-axis neck pivot below it. Upright crown
+height is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.955</mn><mo>+</mo><mn>0.120</mn><mo>+</mo><mn>0.537</mn><mo>+</mo><mn>0.115</mn><mo>=</mo><mn>1.727</mn></mrow><annotation encoding="application/x-tex">0.955+0.120+0.537+0.115=1.727</annotation></semantics></math>
+m before the small contact eccentricity.</p>
+<p>Joint moments for linear hinges are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>k</mi><mi>q</mi><mo>−</mo><mi>c</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-kq-cu</annotation></semantics></math>
+with additional unilateral soft limits as in body.xml. Hip, knee and
+ankle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(k,c)</annotation></semantics></math>
+are (180,16), (100,10), (110,6). Torso bend, side and turn are (175,16),
+(140,12), (60,6). Neck tilt and yaw are (26,1.2), (18,1). Pitch is given
+below. Torque stiffness and damping units are N m/rad and N m s/rad.</p>
+<h2 id="4-anatomy-and-release">4. Anatomy and release</h2>
+<p>The ensemble is an engineering design, without a fitted joint
+population distribution. For draw
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">i=0,\ldots,23</annotation></semantics></math>
+define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>b</mi></msub><annotation encoding="application/x-tex">u_b</annotation></semantics></math>
+by reversing the
+base-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+digits of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>43</mn><mi>i</mi><mo>+</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">43i+42</annotation></semantics></math>
+after the radix point. For bounds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>l</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l,h]</annotation></semantics></math>
+take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>−</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>u</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">l+(h-l)u_b</annotation></semantics></math>.
+The same draw is used on both sides of each matched contrast. The prime
+bases 2,3,5,7,11,13,17,19,23,29,31 correspond respectively to the
+following rows.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Bounds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Head mass</td>
+<td>3.8–5.0 kg</td>
+</tr>
+<tr class="even">
+<td>Neck pivot to head center</td>
+<td>130–170 mm</td>
+</tr>
+<tr class="odd">
+<td>Shoulder contact radius</td>
+<td>77–117 mm</td>
+</tr>
+<tr class="even">
+<td>Shoulder-center half spacing</td>
+<td>150–200 mm</td>
+</tr>
+<tr class="odd">
+<td>Effective brain radius</td>
+<td>65–75 mm</td>
+</tr>
+<tr class="even">
+<td>Flexion capacity</td>
+<td>11–19 N m</td>
+</tr>
+<tr class="odd">
+<td>Response onset delay</td>
+<td>66–131 ms</td>
+</tr>
+<tr class="even">
+<td>Head friction</td>
+<td>0.12–0.45</td>
+</tr>
+<tr class="odd">
+<td>Backward lean</td>
+<td>0.16–0.34 rad</td>
+</tr>
+<tr class="even">
+<td>Initial backward pitch rate</td>
+<td>0.45–1.60 rad/s</td>
+</tr>
+<tr class="odd">
+<td>Skull contact offset along local z</td>
+<td>−10 to 10 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Head inertia in local axes is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.022</mn><mo>,</mo><mn>0.0242</mn><mo>,</mo><mn>0.0159</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>h</mi></msub><mi>/</mi><mn>4.6</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>/</mi><mn>0.070</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{diag}(0.022,0.0242,0.0159)(m_h/4.6)(R/0.070)^2</annotation></semantics></math>.
+Radius is a size proxy. The skull contact ellipsoid stays fixed, and
+varying brain radius does not add a second mass. These choices are
+illustrative, not measurements of an individual. See anatomy.csv for the
+exact design.</p>
+<p>At release the pelvis is rotated about y by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">-\ell</annotation></semantics></math>.
+The ankles rotate by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">+\ell</annotation></semantics></math>
+so the skates start flat. Shift the pelvis vertically to let the lowest
+40 mm wheel sphere touch the plane. Pelvic linear velocity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.955</mn><mspace width="0.167em"></mspace><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mo>ℓ</mo><mo>,</mo><mn>0</mn><mo>,</mo><mo>sin</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-0.955\,\Omega(\cos\ell,0,\sin\ell)</annotation></semantics></math>
+and angular velocity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mi>Ω</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-\Omega,0)</annotation></semantics></math>.
+The ankles initially counter-rotate at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>Ω</mi></mrow><annotation encoding="application/x-tex">+\Omega</annotation></semantics></math>.
+Other joints begin at rest. No extra forward skating speed is imposed.
+The model begins after imbalance has started.</p>
+<h2 id="5-muscular-and-passive-response">5. Muscular and passive
+response</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>n</mi></msub><annotation encoding="application/x-tex">q_n</annotation></semantics></math>
+be relative pitch,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>=</mo><msub><mover><mi>q</mi><mo accent="true">̇</mo></mover><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">w_n=\dot q_n</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+neural drive and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+activation. Starting at zero, integrate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>a</mi><mo accent="true">̇</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\dot a=(d-a)/T</annotation></semantics></math>
+with an exact zero-order hold,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>Δ</mi><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mn>0.035</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">s</mi><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>&gt;</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mn>0.065</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">s</mi><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_{j+1}=a_j+(d-a_j)(1-\exp(-\Delta t/T)),\qquad
+T=0.035\ {\mathrm{s}}\ (d&gt;a),\quad 0.065\ {\mathrm{s}}\ {\mathrm{otherwise}}.
+</annotation></semantics></math></p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">[x]_+=\max(x,0)</annotation></semantics></math>,
+the net pitch moment, excluding engine soft limits, is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>τ</mi><mi>n</mi></msub><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>M</mi><mn>0</mn></msub><mi>a</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>n</mi></msub><mi>/</mi><mn>0.85</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>clip</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>w</mi><mi>n</mi></msub><mi>/</mi><mn>12</mn><mo>,</mo><mn>0.05</mn><mo>,</mo><mn>1.35</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>14</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>q</mi><mi>n</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mn>1.2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>w</mi><mi>n</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>−</mi><mn>800</mn><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>q</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>0.56</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>3</mn></msubsup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\tau_n={}&amp;M_0 a\exp[-(q_n/0.85)^2/2]
+\operatorname{clip}(1-w_n/12,0.05,1.35)\\
+&amp;-(k+14a)q_n-(c+1.2a)w_n\\
+&amp;-800\operatorname{sgn}(q_n)[|q_n|-0.56]_+^3 .
+\end{aligned}
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>
+is an isometric flexion capacity. The Gaussian and clipped velocity law
+approximate changing leverage and shortening or lengthening.
+Activation-dependent stiffness and damping represent cocontraction. The
+progressive term resists end-range rotation before the engine's soft
+limits at −1.05 and +0.90 rad. This is a phenomenological muscle group,
+not a vertebra-by-vertebra or individual-muscle model. The chosen
+constants for activation, cocontraction, force-length, force-velocity
+and end range are hypotheses. Recorded electrical activity cannot
+directly specify force.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Drive index</th>
+<th style="text-align: right;">Activation target</th>
+<th>Onset</th>
+<th style="text-align: right;">Whole-body effort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 late</td>
+<td style="text-align: right;">0.150</td>
+<td>First non-skate body contact + delay</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>1 moderate</td>
+<td style="text-align: right;">0.445</td>
+<td>Release + delay</td>
+<td style="text-align: right;">0.750</td>
+</tr>
+<tr class="odd">
+<td>2 stronger</td>
+<td style="text-align: right;">0.675</td>
+<td>Release + delay</td>
+<td style="text-align: right;">0.965</td>
+</tr>
+<tr class="even">
+<td>3 prepared</td>
+<td style="text-align: right;">0.753</td>
+<td>Release + delay</td>
+<td style="text-align: right;">1.120</td>
+</tr>
+</tbody>
+</table>
+<p>Before onset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>.
+The command persists over the analysis window. The late case is a
+delayed response, not a direct simulation of spinal reflex circuitry.
+Independently,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>clip</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>0.10</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=\operatorname{clip}((t-t_{\mathrm{delay}})/0.10,0,1)</annotation></semantics></math>
+drives the optional torso twist at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">34r</annotation></semantics></math>
+N m. The effort
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+adds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>155</mn><mi>E</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">155Er</annotation></semantics></math>
+N m to trunk pitch,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>155</mn><mi>E</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">-155Er</annotation></semantics></math>
+to each hip and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>98</mn><mi>E</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">98Er</annotation></semantics></math>
+to each knee. These represent prescribed flexion strategies. The larger
+efforts were explored to produce some no-contact outcomes. A drive
+comparison changes posture and neck activity simultaneously and cannot
+isolate a treatment effect.</p>
+<h2 id="6-whiplash-calibration-independent-of-any-skull-contact">6.
+Whiplash calibration independent of any skull contact</h2>
+<p>The female JARI volunteer study used three healthy participants, a
+rigid seat and no head restraint. Figures 10–11 of the 2025 reanalysis
+supply approximate motion corridors. A natural cubic spline through
+manually approximated 25 ms knots of T1 x, z and pitch supplies the
+motion of the base. The exact knots are in neck.hpp. The digitization is
+approximate and does not recover the raw experiments. Acceleration is
+especially sensitive to the shape of the interpolant.</p>
+<p>For this check only, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+be absolute head pitch,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+prescribed T1 pitch,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>n</mi></msub><mo>=</mo><mi>Q</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">q_n=Q-B</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3.9</mn></mrow><annotation encoding="application/x-tex">m=3.9</annotation></semantics></math>
+kg,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">L=0.15</annotation></semantics></math>
+m and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>0.020</mn></mrow><annotation encoding="application/x-tex">I=0.020</annotation></semantics></math>
+kg m². The center is at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>L</mi><mo>sin</mo><mi>Q</mi><mo>,</mo><mi>z</mi><mo>+</mo><mi>L</mi><mo>cos</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x+L\sin Q,z+L\cos Q)</annotation></semantics></math>.
+The planar balance about the translating pivot is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>Q</mi><mo accent="true">̈</mo></mover><mo>=</mo><msub><mi>τ</mi><mi>n</mi></msub><mo>+</mo><mi>m</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>+</mo><mover><mi>z</mi><mo accent="true">̈</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>sin</mo><mi>Q</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">̈</mo></mover><mo>cos</mo><mi>Q</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(I+mL^2)\ddot Q=\tau_n+mL[(g+\ddot z)\sin Q-\ddot x\cos Q].
+</annotation></semantics></math></p>
+<p>Initial absolute angle and rate are zero. Use semi-implicit Euler at
+0.1 ms, activation onset 80 ms, target 0.15 and capacity 15 N m. Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>10</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">k=8,10,\ldots,36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.6</mn><mo>,</mo><mn>0.7</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">c=0.6,0.7,\ldots,3.0</annotation></semantics></math>
+minimizing squared degree errors in relative angle at 200 and 250 ms
+against rounded chart targets −35° and −50°. Compare 300 ms separately
+with the approximate −50° to −60° late corridor. This last time is
+withheld within the same experiment. It is not an independent cohort.
+The optimum touches the low-stiffness bound. Do not interpret it as an
+identified anatomical constant. The former 32 and 1.4 pair is compared
+under the same new torque law.</p>
+<p>The fall uses this sagittal fit at a different body size, load
+direction and severity. It can fail outside the calibration setting. A
+second check compares flat-mat impact velocities with Choi et al. The
+stimulus levels borrow the published mean EMG values, so that check is
+partly informed by the same study. The lower-limb strategy and floor
+were not measured there for this implementation.</p>
+<h2 id="7-unhelmeted-contact">7. Unhelmeted contact</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+be the orientation matrix from skull to world,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+the head center,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>z</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat z</annotation></semantics></math>
+world up and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.100</mn><mo>,</mo><mn>0.078</mn><mo>,</mo><mn>0.115</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=\operatorname{diag}(0.100,0.078,0.115)</annotation></semantics></math>
+m. The minimum-height point on an eccentric ellipsoid is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>A</mi><mi>T</mi></msup><mover><mi>z</mi><mo accent="true">̂</mo></mover><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msup><mi>D</mi><mn>2</mn></msup><mi>n</mi><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>D</mi><mi>n</mi><mo stretchy="false" form="postfix">∥</mo><mo>+</mo><mi>e</mi><msub><mover><mi>z</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mi>c</mi></msub><mo>=</mo><mi>c</mi><mo>+</mo><mi>r</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><mover><mi>c</mi><mo accent="true">̇</mo></mover><mo>+</mo><mi>ω</mi><mo>×</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n=A^T\hat z,\quad
+r=A\left(-D^2n/\|Dn\|+e\hat z_{\mathrm{local}}\right),\quad
+x_c=c+r,\quad v_c=\dot c+\omega\times r .
+</annotation></semantics></math></p>
+<p>The material point velocity differs from the derivative of the point
+of geometric support. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+be positive downward surface motion. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>−</mi><msub><mi>x</mi><mrow><mi>c</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">\delta=-x_{c,z}-f</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>−</mi><msub><mi>v</mi><mrow><mi>c</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>−</mo><mover><mi>f</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">\dot\delta=-v_{c,z}-\dot f</annotation></semantics></math>.
+With first-touch reference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>*</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.75</mn><mo>,</mo><msub><mover><mi>δ</mi><mo accent="true">̇</mo></mover><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_*=\max(0.75,\dot\delta_{\mathrm{first}})</annotation></semantics></math>
+m/s,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>K</mi><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>δ</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>1.5</mn></msubsup><msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mn>1.2</mn><mover><mi>δ</mi><mo accent="true">̇</mo></mover><mi>/</mi><msub><mi>v</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>F</mi><mi>h</mi></msub><mo>=</mo><mi>N</mi><mover><mi>z</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>μ</mi><mi>N</mi><mspace width="0.167em"></mspace><msub><mi>v</mi><mrow><mi>c</mi><mo>,</mo><mo>∥</mo></mrow></msub><mi>/</mi><msqrt><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mrow><mi>c</mi><mo>,</mo><mo>∥</mo></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><msup><mn>0.03</mn><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N=K[\delta]_+^{1.5}[1+1.2\dot\delta/v_*]_+,\qquad
+F_h=N\hat z-\mu N\,v_{c,\parallel}/\sqrt{\|v_{c,\parallel}\|^2+0.03^2}.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>25</mn><mo>,</mo><mn>662</mn><mo>,</mo><mn>496.64</mn></mrow><annotation encoding="application/x-tex">K=25,662,496.64</annotation></semantics></math>
+N/m<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>1.5</mn></msup><annotation encoding="application/x-tex">^{1.5}</annotation></semantics></math>
+is the middle contact law in bare/check.csv, fitted to an adult
+occipital 15 cm rigid drop. It predicts 5,723 N versus 5,775 N at 30 cm.
+Higher-energy impacts, other sites and damage were not fitted. The local
+torque is applied through the actual lever arm by mj_applyFT. The recess
+case sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math>
+for the entire simulation. It leaves all body constraints enabled.</p>
+<p>Rigid concrete fixes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f=0</annotation></semantics></math>.
+Stiff hardwood uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mover><mi>f</mi><mo accent="true">̈</mo></mover><mo>=</mo><mi>N</mi><mo>−</mo><mn>5</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mn>000</mn><mi>f</mi><mo>−</mo><mn>2800</mn><mover><mi>f</mi><mo accent="true">̇</mo></mover></mrow><annotation encoding="application/x-tex">8\ddot f=N-5\,000\,000 f-2800\dot f</annotation></semantics></math>.
+The 50.8 mm mat uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mover><mi>f</mi><mo accent="true">̈</mo></mover><mo>=</mo><mi>N</mi><mo>−</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">0.08\ddot f=N-S</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mi>/</mi><mn>0.0508</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">z=[f/0.0508]_+</annotation></semantics></math>
+and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>16.4</mn><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><mn>1.4</mn><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>−</mo><mn>.25</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>2</mn></msubsup><mo>+</mo><mn>1150</mn><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mo>−</mo><mn>.5</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>4</mn></msubsup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>S</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.09</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.0508</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6894.757</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.75</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>+</mo><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mn>7</mn></msup><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mo>−</mo><mn>.95</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.0508</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mo stretchy="false" form="postfix">}</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mn>1.1</mn><mover><mi>f</mi><mo accent="true">̇</mo></mover><mi>/</mi><msub><mi>v</mi><mo>*</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P&amp;=16.4z^2+1.4[z-.25]_+^2+1150[z-.5]_+^4,\\
+S&amp;=\{2\pi(0.09)(0.0508)(6894.757)(1.75)P\\
+&amp;\quad+2\cdot10^7[f-.95(0.0508)]_+\}[1+1.1\dot f/v_*]_+ .
+\end{aligned}
+</annotation></semantics></math></p>
+<p>This integrates pressure over a paraboloid of 90 mm curvature radius.
+The derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+gives 8.2 and 17.1 psi at 25% and 50% compression before dynamic
+scaling. The dynamic scale, damping, moving mass, high-compression
+behavior and support are assumptions. Angles, head contact loads and
+tissue results beyond material failure must be treated as stress
+tests.</p>
+<h2 id="8-tissue-mechanics">8. Tissue mechanics</h2>
+<p>The modeled object is a homogeneous near-incompressible viscoelastic
+sphere of radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+and density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1040</mn></mrow><annotation encoding="application/x-tex">\rho=1040</annotation></semantics></math>
+kg/m³ with an outer face locked to the skull. Only torsional
+displacement is resolved. There is no regional anatomy, ventricle, falx,
+tissue boundary, fiber direction, CSF slip, pressure solution or
+fracture model. Radial shells can represent propagation of torsional
+shear, unlike a single lumped angle. They cannot identify the corpus
+callosum or brainstem.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta(r,t)</annotation></semantics></math>
+be a small rotation vector relative to the skull. The displacement field
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>θ</mi><mo>×</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=\theta\times x</annotation></semantics></math>.
+Its divergence is zero for radially varying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.
+Uniform rotation has no strain. The shear modulus is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,
+Kelvin–Voigt viscosity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>.
+With the common angular inertia factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">8\pi/3</annotation></semantics></math>
+canceled,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><msup><mi>r</mi><mn>4</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̈</mo></mover><mo>+</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>∂</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>r</mi><mn>4</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><msub><mi>∂</mi><mi>r</mi></msub><mi>θ</mi><mo>+</mo><mi>η</mi><msub><mi>∂</mi><mi>r</mi></msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\rho r^4(\ddot\theta+\alpha)=
+\partial_r\left[r^4(G\partial_r\theta+\eta\partial_r\dot\theta)\right].
+</annotation></semantics></math></p>
+<p>This follows by integrating tangential traction moments on concentric
+spheres. At the center require regularity and zero torque flux. At the
+skull
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta(R,t)=0</annotation></semantics></math>.
+Initialize relative velocity and displacement to zero at release.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is the time derivative of skull angular velocity in local axes. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>×</mo><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega\times\omega=0</annotation></semantics></math>,
+its own rotating-frame derivative gives local angular acceleration.
+Superposition neglects Coriolis, centrifugal coupling,
+translation-driven deformation and nonlinear material response. The
+brain is a one-way observer. It does not exert a second torque on the
+skeleton.</p>
+<h3 id="spatial-discretization">Spatial discretization</h3>
+<p>Divide
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,R]</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">N=24</annotation></semantics></math>
+equal cells of width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\Delta r</annotation></semantics></math>.
+With faces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mi>j</mi><mi>Δ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">r_j=j\Delta r</annotation></semantics></math>
+the cell mass and interior face stiffness factors are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo>=</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mn>5</mn></msubsup><mo>−</mo><msubsup><mi>r</mi><mi>i</mi><mn>5</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>k</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>r</mi><mi>j</mi><mn>4</mn></msubsup><mi>/</mi><mi>Δ</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_i=\rho(r_{i+1}^5-r_i^5)/5,\qquad k_j=r_j^4/\Delta r .
+</annotation></semantics></math></p>
+<p>The outer face uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>N</mi></msub><mo>=</mo><mn>2</mn><msup><mi>R</mi><mn>4</mn></msup><mi>/</mi><mi>Δ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">k_N=2R^4/\Delta r</annotation></semantics></math>
+for a half-cell distance. The tridiagonal operator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+has diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>i</mi></msub><mo>+</mo><msub><mi>k</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">k_i+k_{i+1}</annotation></semantics></math>
+and neighbors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>k</mi><mi>i</mi></msub><mo>,</mo><mi>−</mi><msub><mi>k</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">-k_i,-k_{i+1}</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mover><mi>q</mi><mo accent="true">̈</mo></mover><mo>+</mo><mi>η</mi><mi>K</mi><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>+</mo><mi>G</mi><mi>K</mi><mi>q</mi><mo>=</mo><mi>−</mi><mi>M</mi><mn>𝟏</mn><mi>α</mi></mrow><annotation encoding="application/x-tex">M\ddot q+\eta K\dot q+GKq=-M\mathbf1\alpha</annotation></semantics></math>.
+For zero input the continuous semi-discrete energy obeys</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>v</mi><mi>T</mi></msup><mi>M</mi><mi>v</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>G</mi><msup><mi>q</mi><mi>T</mi></msup><mi>K</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>η</mi><msup><mi>v</mi><mi>T</mi></msup><mi>K</mi><mi>v</mi><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{d}{dt}\left(\tfrac12v^TMv+\tfrac12Gq^TKq\right)=-\eta v^TKv\le0 .
+</annotation></semantics></math></p>
+<h3 id="time-integration">Time integration</h3>
+<p>Using the measured change of angular velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">\Delta\omega</annotation></semantics></math>
+over step
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+solve for midpoint velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>m</mi></msub><annotation encoding="application/x-tex">v_m</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mi>η</mi><mi>/</mi><mn>2</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mi>G</mi><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>K</mi><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>v</mi><mi>m</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo>−</mo><mn>𝟏</mn><mi>Δ</mi><mi>ω</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mi>G</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>K</mi><msub><mi>q</mi><mn>0</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>q</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><msub><mi>v</mi><mi>m</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><msub><mi>v</mi><mi>m</mi></msub><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+[M+(h\eta/2+h^2G/4)K]v_m
+&amp;=M(v_0-\mathbf1\Delta\omega/2)-(hG/2)Kq_0,\\
+q_1&amp;=q_0+h v_m,\qquad v_1=2v_m-v_0 .
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The left side is symmetric positive definite and identical each step.
+A tridiagonal factorization is cached for each trial. This midpoint
+update has the unforced discrete energy change
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>h</mi><mi>η</mi><msubsup><mi>v</mi><mi>m</mi><mi>T</mi></msubsup><mi>K</mi><msub><mi>v</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">-h\eta v_m^TKv_m</annotation></semantics></math>.
+This stability property applies to the linear brain subproblem, not the
+entire hybrid contact system.</p>
+<h3 id="strain-observable">Strain observable</h3>
+<p>At radius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>r</mi><mi>i</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">r_i^*</annotation></semantics></math>
+the shear amplitude is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>r</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">∥</mo><msub><mi>∂</mi><mi>r</mi></msub><mi>θ</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">s_i=r_i^*\|\partial_r\theta\|</annotation></semantics></math>.
+Use centered gradients with an even ghost at the center and odd ghost at
+the fixed surface. For polar angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+relative to the local gradient axis, simple shear is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><msub><mi>s</mi><mi>i</mi></msub><mo>sin</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\gamma=s_i\sin\beta</annotation></semantics></math>.
+For uniform solid angle the volume fraction above a given shear
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>V</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>γ</mi><mo>&gt;</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi>s</mi><mi>i</mi></msub><mo>&gt;</mo><mi>y</mi></mrow></munder><mfrac><mrow><msubsup><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mn>3</mn></msubsup><mo>−</mo><msubsup><mi>r</mi><mi>i</mi><mn>3</mn></msubsup></mrow><msup><mi>R</mi><mn>3</mn></msup></mfrac><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mi>/</mi><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_V(\gamma&gt;y)=\sum_{i:s_i&gt;y}
+\frac{r_{i+1}^3-r_i^3}{R^3}\sqrt{1-(y/s_i)^2}.
+</annotation></semantics></math></p>
+<p>Invert for 0.05 with 16 bisections. For the resulting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>γ</mi><mn>95</mn></msub><annotation encoding="application/x-tex">\gamma_{95}</annotation></semantics></math>
+the maximum principal Green–Lagrange strain of ideal simple shear is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>95</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>γ</mi><mn>95</mn><mn>2</mn></msubsup><mo>+</mo><msub><mi>γ</mi><mn>95</mn></msub><msqrt><mrow><msubsup><mi>γ</mi><mn>95</mn><mn>2</mn></msubsup><mo>+</mo><mn>4</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E_{95}=(\gamma_{95}^2+\gamma_{95}\sqrt{\gamma_{95}^2+4})/4.
+</annotation></semantics></math></p>
+<p>Record the maximum over time of the spatial percentile. This differs
+from taking a spatial percentile of independent voxel time maxima. The
+finite-shear conversion does not repair a small-motion field at large
+amplitudes. The raw column formal_peak retains such extrapolations for
+reproducibility only. Do not report them as biological strain or compare
+to an injury threshold.</p>
+<h2 id="9-mri-calibration-and-independent-checks">9. MRI calibration and
+independent checks</h2>
+<p>Approximate each MRI stopping pulse by a half sine with published
+mean initial angular speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+and peak deceleration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Its duration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>π</mi><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=\pi w/(2A)</annotation></semantics></math>
+ensures the integral stops the head. The code integrates the sine
+analytically over each step. Initial relative motion is zero. This omits
+the preparatory acceleration and uses no subject trajectories.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+rad/s</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+rad/s²</th>
+<th style="text-align: right;">MRI MPS95 range</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Axial rotation</td>
+<td style="text-align: right;">3.21</td>
+<td style="text-align: right;">212.8</td>
+<td style="text-align: right;">0.026–0.053</td>
+<td>Fit to interval midpoint</td>
+</tr>
+<tr class="even">
+<td>Neck extension</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">282.8</td>
+<td style="text-align: right;">0.019–0.029</td>
+<td>Withheld motion check</td>
+</tr>
+</tbody>
+</table>
+<p>At 70 mm radius and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\eta=3</annotation></semantics></math>
+Pa s, bisect
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+over 1–6 kPa for 18 iterations to target 0.0395. This is a range
+midpoint, not the reported mean. The result is an effective fitted
+coefficient conditional on viscosity and boundary assumptions. One
+scalar cannot determine both. The sphere is isotropic. Differences
+between axes for these tests arise solely from pulse histories. The two
+conditions come from the same publication. The check does not validate
+spatial distribution, regional axonal strain, severe impacts or whiplash
+injuries.</p>
+<h2 id="10-design-and-numerical-checks">10. Design and numerical
+checks</h2>
+<p>24 draws × three surfaces × two twist states × four drive profiles ×
+two head-contact conditions yield 1,152 trajectories. Trial pairs share
+geometry, strength and initial state. They are neither independent
+subjects nor an epidemiological sample. Run through 350 ms after the
+first non-skate body contact. The solver stops at 1.5 s if necessary.
+The fine step is 20 μs, reduced to 10 μs in repeat trials. Before body
+contact and above 250 mm clearance, take ten fine steps as one coarse
+step. Sample the tissue input every ten fine ticks with no future
+samples. In contrast to an acausal smoothing filter, the pre-contact
+estimate cannot see a later strike.</p>
+<p>The executable checks mass, integration progress, zero tissue
+response to zero loading, absence of head force in recess runs, paired
+first-body timing and identical outcomes when the head clears the plane.
+Mesh refinement doubles radial resolution and halves the tissue step.
+checks.csv repeats 48 hardwood cases per perturbation. Test 0 halves
+time steps. Test 1 uses the old linear stiffness and damping
+coefficients under the new muscle and end-range laws. Tests 2 and 3
+multiply the fitted shear modulus by 0.75 and 1.25. An additional
+linear-neck run removes only the cubic resistance term and recalibrates
+the neck. Compare linear_bench.csv and linear_neck.csv. High sensitivity
+is evidence of model dependence.</p>
+<h2 id="11-archived-solver-crosswalk">11. Archived solver crosswalk</h2>
+<p>The previous fall/engine.cpp and fall/model.py implement the same
+basic coordinate conventions and support point construction. The
+historical neck lever was 105 mm and pitch stiffness/damping were 32 and
+1.4. The historic head contact exponent and loss varied per calibrated
+law. The previous unidirectional flexion command and twist used a linear
+80 ms ramp with fixed asymptotic torque and no activation state. The
+historical sampler switched at 180 mm or 0.95 s. It stopped 100 ms after
+head contact or 450 ms after a body impact without head contact.</p>
+<p>The archived study.py rotated the measured angular histories into
+local components, applied a 300 Hz forward–reverse Butterworth filter to
+angular acceleration and integrated three independent lumped relative
+angles
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><msub><mover><mi>θ</mi><mo accent="true">̈</mo></mover><mi>i</mi></msub><mo>+</mo><msub><mi>c</mi><mi>i</mi></msub><msub><mover><mi>θ</mi><mo accent="true">̇</mo></mover><mi>i</mi></msub><mo>+</mo><msub><mi>k</mi><mi>i</mi></msub><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><msub><mi>I</mi><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">I_i\ddot\theta_i+c_i\dot\theta_i+k_i\theta_i=-I_i\alpha_i</annotation></semantics></math>.
+Its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(I,k,c)</annotation></semantics></math>
+values in SI were (0.016,322.1,1.024), (0.024,493.2,1.824) and
+(0.022,562.6,1.320). The previous peak angle in degrees is not a tissue
+strain and has no direct conversion to the new observable. The legacy
+20-column ABI is confined to the historical study. The new executable
+owns its MuJoCo instances and uses no Python objects.</p>
+<h2 id="12-evidence-and-limits">12. Evidence and limits</h2>
+<ul>
+<li><a href="https://doi.org/10.3390/app15126519">Female rear sled
+reconstruction, figures 10 and 11</a>. T1 motion and approximate
+relative head extension, including the late-time discrepancy.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/11568704/">Measured
+isometric moments</a>. Five female participants, mean flexion 15 ± 4 N m
+at the lower cervical reference. Transfer to a single pivot is
+approximate.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10333150/">EMG onset in
+rear impacts</a>. Short onset of 65.6 ms relative to sled acceleration
+motivates a latency scale. It does not specify fall reflex timing.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/28843128/">Human backward
+falls</a>. Activation levels and vertical and horizontal speeds.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8049176/">In vivo
+tagged MRI</a>. Motion parameters, MPS95 ranges and regional
+differences.</li>
+<li><a href="https://scholars.duke.edu/publication/1040197">Rigid adult
+drops</a> and <a href="https://doi.org/10.1007/s10439-022-03099-5">force
+review, Table 2</a>. Load calibration.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/8683617/">Material failure
+experiments</a>. The upper observed load of 14.1 kN across varied tests
+is an extrapolation marker only.</li>
+<li><a
+href="https://www.thefoamfactory.com/tech/CrossLinkPolyethyleneTech.html">Two-pound
+foam compression</a>. Data end at 50% compression.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31856650/">Laksari et
+al.</a>. Historical angle model and directional injury metrics.</li>
+<li><a
+href="https://www.cdc.gov/traumatic-brain-injury/about/index.html">CDC</a>.
+Indirect loading can cause concussion. Model output is not clinical
+evidence of a diagnosis.</li>
+</ul>
+<p>The missing validation target is a measured, head-clear fall with
+synchronized thoracic motion, six-axis skull kinematics and contact
+video. Clinical calibration separately needs injury and non-injury
+outcomes. No output estimates individual concussion probability or
+clearance to skate.</p>
+<h2 id="13-reading-the-numerical-audit">13. Reading the numerical
+audit</h2>
+<p>The new segmented-body results remain conditional. The whiplash fit
+changes the earlier angle predictions but misses the late reference. The
+soft joint limits can release or absorb work and influence peak angular
+acceleration. A flagged result may depend on the penalty constraint more
+than the intended muscle dynamics. Maximum strain is a mechanical
+diagnostic only. All 576 recessed peaks are beyond the largest reported
+value of the mild MRI benchmark. In this regime the correct
+interpretation is <strong>outside the tested domain</strong>, even when
+a solver produces repeatable numbers.</p>
+<p>The implementations are deterministic per draw. In checks.csv the
+maximum relative change in formal peak across 48 matched half-step pairs
+was 1.25% rounded. This is a numerical sensitivity result, not a bound
+on physical error. In the historical regression, all 768 main, 296 check
+and 288 variant records and the stored example histories were
+byte-identical after refactoring the interface.</p>
+</body>
+</html>

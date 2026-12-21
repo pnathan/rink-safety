@@ -99,3 +99,6 @@ runpy.run_path(str(root.parent/'surfaces/build.py'))
 (site/'surfaces.html').write_bytes((root.parent/'surfaces/Surfaces.html').read_bytes())
 runpy.run_path(str(root.parent/'fall/build.py'))
 (site/'fall.html').write_bytes((root.parent/'fall/Fall.html').read_bytes())
+# Serve the frozen C++ study and its equation reference without running a second solver.
+for filename in ('Human.html','Model.html'):
+    (site/filename).write_bytes((root.parent/'human'/filename).read_bytes())
