@@ -43,7 +43,7 @@ estimator-pass: plateau-pass bench-audit two-speed compare
 	./bench-audit
 	OMP_NUM_THREADS=7 ./two-speed
 	./compare
-	node render.mjs
+	$(MAKE) -C .. site
 
 .PHONY: plateau-pass
 plateau-pass: summarize

@@ -1,3 +1,24 @@
+const assert=condition=>{if(!condition)throw new Error('Inconsistent research tables');};
+const csv=name=>{
+ const [cols,...rows]=source[name].trim().split(/\r?\n/).map(s=>s.split(','));
+ return rows.map(r=>{
+  assert(r.length===cols.length);
+  return Object.fromEntries(cols.map((k,i)=>[k,r[i]!==''&&Number.isFinite(+r[i])?+r[i]:r[i]]));
+ });
+};
+const indexByKey=x=>new Map(x.map(r=>[r.key,r]));
+const current=indexByKey(csv('rotation-summary')),previous=indexByKey(csv('comparison'));
+const extra=new Map(source.supplement.trim().split('\n').map(r=>r.split('\t')).map(([id,type,m,h])=>[id,{mass:+m,h:+h,origin:type==='youth'&&id!=='A302'?'listed':'assumed'}]));
+const list=source.inventory.map(r=>{
+ const q=current.get(r.key),b=previous.get(r.key);
+ assert(q&&q.omega>0&&q.twist_g>0&&q.straight_g>0);
+ assert(r.kind<0?extra.has(r.key):!!b);
+ if(b)assert(Math.abs(q.g-b.g_median)<.05);
+ const {name,sport,key,evidence,url,mass,h,origin}=r;
+ return {name,sport,key,evidence,url,mass,h,origin,...extra.get(key),...q,profile:b?.profile,drop:b?.drop_mid,second:b?.two_speed_drop_g};
+});
+assert(list.length===943);
+const db={list,checks:csv('angular-check'),lab:csv('bench-audit')};
 const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const byKey=new Map(db.list.map(r=>[r.key,r]));
 const pin=new Set(), fmt=x=>Math.round(x).toLocaleString('en-US'),fixed=x=>x.toFixed(1);

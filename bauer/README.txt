@@ -1,1 +1,0 @@
-Linux with g++, Python 3.11, numpy and scipy. From this directory run python study.py then python proxy.py then python report.py. runs/32.npz contains original hockey inputs and earlier baseline results. The study reads inputs and fields only. See HTML for assumptions.

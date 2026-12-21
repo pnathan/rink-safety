@@ -1,4 +1,2 @@
-restored/
-__pycache__/
-*.so
-.venv/
+.build/
+_site/

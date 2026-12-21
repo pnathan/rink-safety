@@ -1,21 +1,19 @@
 # Rink safety
 
-Research into rear helmet impacts on hardwood. The reference cases are an unarrested 68-inch vertical drop and a rotating fall with delayed torso contact.
+Research into backward falls and rear impacts on hardwood. The site includes the rear impact atlas, the articulated helmet inventory, validation against measured descent, and the mechanics and assumptions behind each study.
 
-**The historical clinical rankings are withdrawn.** The baseline mechanics failed to predict helmet ordering on held-out oblique impacts. Do not use the archived football risk scores to choose equipment or infer an individual probability of concussion. No 5% safety claim has been established.
+**The historical clinical rankings are withdrawn.** The model failed to predict helmet ordering on held-out oblique impacts. Use the reports as mechanical research. They establish neither an individual concussion probability nor a 5% injury threshold.
 
-See [research notes](START.md) for model assumptions and [the audit](rank/audit-readme.txt) for the independent check.
+## Build the site
 
-## Restore all inputs and outputs
+Run `make site` from the repository root with GNU Make and a C++20 compiler, then open [the research site](_site/index.html). The C++ builder assembles the current 943-record site and the earlier atlas from checked-in results and publishes the linked reports. All pages work offline. Use `SITE_DIR=path` to choose an output directory.
 
-Run `python restore.py` with Python 3.12. This joins the 18 binary parts, verifies both archive hashes and the 862-file manifest, then unpacks the full baseline in restored/ and the audit in restored/validation/. The ZIP parts must stay in filename order. Raw draws, offline HTML, source snapshots and reports are in the archive. Source files and input catalogs are also tracked here for review.
+Every push to `main` builds and publishes the site through GitHub Actions. To publish manually, run the workflow on `main` with **publish** enabled.
 
-Run `cd restored && bash rebuild.sh` for the legacy screen or `cd restored/validation && python audit.py` from the checkout for the validation audit. Install requirements.txt first. Use the extracted baseline for historical reproduction. New research is maintained separately from the frozen archive.
+## Run the models
 
-See [current validation results](research/README.md) for liner classification and withheld rear-speed tests.
+- [Cervical model and validation](cervical/README.md) covers the native MuJoCo studies.
+- [Estimator audit](cervical/ESTIMATOR.md) describes the rear-contact laws, the 33 lab pairs and the two-speed sensitivity.
+- [Articulated human reference](human/README.md) covers the earlier native body model.
 
-## Current report
-
-[Rear impact atlas and GitHub Pages instructions](atlas/README.md) · [NSW withheld angular results](atlas/holdout.csv) · [New input catalog](atlas/catalog.json)
-
-The historical rankings remain withdrawn. The skate subset did worse than a leave-one-out median baseline. Do not infer a 5% injury threshold from the charts.
+The atlas and four earlier reports are published as fixed research snapshots. Their previous sources and supporting inputs are recorded in the [pre-cleanup revision](https://github.com/pnathan/rink-safety/tree/547674cb61a79f1947a23babb8305f748485f36f). See the [atlas data notes](atlas/README.md).

@@ -46,14 +46,11 @@ supplement.tsv stores key, group, mass g, assumed clearance mm and stiffness N/m
 
 ## Reproduce and audit
 
-From the repository root, generate the site with the pinned CSVs. The older archive builder uses Python 3.12 for extraction and page assembly. The new solver and numeric summaries are C++20. Node 20+ assembles the current website.
+From the repository root, build the site from committed research tables with C++20 and GNU Make.
 
-    python restore.py
-    python atlas/build.py
-    node --check atlas/site.js
-    python -m http.server --directory _site 8080
+    make site
 
-The full compiled site is portable. Extract the entire delivery ZIP before opening index.html. For a UI smoke test install Playwright and set CHROME to the local Chromium executable, then run node atlas/site-test.cjs. The GitHub Pages workflow builds on atlas pushes. Public deployment requires a separate manual dispatch with Publish enabled and Pages configured. Review source redistribution and visibility before publishing.
+Open `_site/index.html` in a browser. For a UI smoke test, install Playwright and run `CHROME=/path/to/chromium node atlas/site-test.cjs`. GitHub Pages publishes on pushes to `main`.
 
 To rerun the current experiment use Linux x86-64, GNU Make, GCC with OpenMP and MuJoCo 4.2.0. Use a clean working copy since outputs are overwritten.
 
@@ -61,9 +58,9 @@ To rerun the current experiment use Linux x86-64, GNU Make, GCC with OpenMP and 
     export MUJOCO=/opt/mujoco
     make rotation-pass
     cd ..
-    node atlas/site.mjs
+    make site
 
-The committed plateau/fits.csv and screen.tsv are required. To regenerate normal fits, run make inventory-pass first from cervical. Then regenerate the rotation outputs. The site assembly script checks joins and fixed-interface agreement. For the handoff HTML use pandoc cervical/HANDOFF.md -s --metadata title='Rink Safety' -o cervical/handoff.html. The older archive remains at archive.html in the build.
+The committed plateau/fits.csv and screen.tsv are required. To regenerate normal fits, run make inventory-pass first from cervical. Then regenerate the rotation outputs. The site checks joins and fixed-interface agreement. For the handoff HTML use pandoc cervical/HANDOFF.md -s --metadata title='Rink Safety' -o cervical/handoff.html. The historical atlas is available at archive.html in the build.
 
 Join inventory.json to rotation-summary.csv and records.csv by key. In records.csv draw 1 marks the two fresh integrations. Other draws cover the supplemental records only. For standard profiles join rotation-fixed.csv and rotation-slip.csv by profile, draw, twist and dt_us. Use 20 µs for primary rows and 10 µs only for refinement. Profile values of −1 denote supplemental cases. Column names specify units except alpha (rad/s²), omega (rad/s) and g (multiples of standard gravity). Overruns count assumed thickness exceedances across 16 paired cases.
 

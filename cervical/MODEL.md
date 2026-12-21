@@ -2,7 +2,7 @@
 
 ## 1. What changed
 
-This supplement supersedes the single-neck portions of the [baseline specification](Model.html). The attached BASE.md contains the baseline equations. The standing-height reference is 1.727 m with total mass 102.058 kg including skates. No arm catch or helmet is modeled. Two questions remain separate.
+This supplement supersedes the single-neck portions of the [baseline specification](../human/MODEL.md). The standing-height reference is 1.727 m with total mass 102.058 kg including skates. No arm catch or helmet is modeled. Two questions remain separate.
 
 - Does the new representation improve the motion of the head during an externally measured trunk perturbation?
 - How does an indirect, body-only impulse affect the predicted head response? The numerical strain output at fall severity has no established conversion to human concussion risk.
