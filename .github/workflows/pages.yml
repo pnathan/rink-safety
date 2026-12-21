@@ -8,7 +8,9 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['atlas/**', 'research/**', 'restore.py', 'archives/**', '.github/workflows/pages.yml']
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -28,7 +30,7 @@ jobs:
         with:
           path: _site
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -38,9 +40,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
