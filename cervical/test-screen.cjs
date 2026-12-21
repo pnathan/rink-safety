@@ -10,6 +10,7 @@ const {pathToFileURL}=require('node:url');
       p.on('pageerror',e=>errors.push(e.message));
       await p.goto(pathToFileURL(process.cwd()+'/Screen.html').href);
       assert.equal(await p.locator('article').count(),7);
+      assert.equal(await p.getByText('Two-speed fit',{exact:false}).count(),7);
       for(const [id,n] of [['skate',25],['all',943],['rear',7]]){
         await p.click('#'+id);
         assert((await p.textContent('#count')).startsWith(n+' records'));

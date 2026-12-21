@@ -27,3 +27,5 @@ A simulation exceeding its calibration range remains an extrapolation regardless
 See [Comparison.md](Comparison.md) for the 600 Hz marker study and three coupled helmet tests. Run make capture then make comparison.
 
 See [SCREEN.md](SCREEN.md) for the full inventory pass. Run make inventory-pass with the pinned input tables.
+
+[Updated estimator audit](ESTIMATOR.md) covers both contact laws and the two-speed sensitivity study.

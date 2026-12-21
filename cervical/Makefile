@@ -36,4 +36,18 @@ comparison: replay forecast posterior
 inventory-pass: screen summarize
 	OMP_NUM_THREADS=8 ./screen
 	./summarize
+	$(MAKE) estimator-pass
+
+.PHONY: estimator-pass
+estimator-pass: plateau-pass bench-audit two-speed compare
+	./bench-audit
+	OMP_NUM_THREADS=7 ./two-speed
+	./compare
 	node render.mjs
+
+.PHONY: plateau-pass
+plateau-pass: summarize
+	mkdir -p plateau
+	cp body.xml screen.tsv plateau/
+	$(CXX) $(CXXFLAGS) -DPLATEAU screen.cpp -o plateau/solver $(LDLIBS)
+	cd plateau && OMP_NUM_THREADS=8 ./solver && ../summarize

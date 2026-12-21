@@ -1,16 +1,21 @@
 #include "impact.hpp"
 #include <map>
 #include <tuple>
-// K has units N/m^1.5. The legacy target is a surrogate calibration,
+#ifdef PLATEAU
+constexpr double contactPower = 1.;
+#else
+constexpr double contactPower = 1.5;
+#endif
+// K has units N/m^exponent. The legacy target is a surrogate calibration,
 // never a new experiment. The rear-flat group instead uses the 6 m/s trial.
 double matchDrop(double mass,double target,double v) {
   double lo=100.,hi=1e9;
   for(int i=0;i<42;i++){
     double k=(lo+hi)/2;
-    if(pulse(v,mass,k,false).g<target)lo=k;
+    if(pulse(v,mass,k,false,1e-6,contactPower).g<target)lo=k;
     else hi=k;
   }
-  check(abs(pulse(v,mass,hi,false).g-target)<.01,"drop fit");
+  check(abs(pulse(v,mass,hi,false,1e-6,contactPower).g-target)<.01,"drop fit");
   return hi;
 }
 struct Profile {
@@ -35,21 +40,21 @@ int main(){
       if(kind<4){
         auto b=helmets[kind-1];
         check(abs(mass-b.mass)<1e-6,"helmet mapping");
-        return fitLow(b,b.low+level*b.lowSD);
+        return fitLow(b,b.low+level*b.lowSD,contactPower);
       }
       return matchDrop(4.7+mass,flat[kind-4],6);
     };
     double k=stiffness(0);
     if(kind){
       bool ram=kind<4;
-      pred=pulse(ram?6.2:9.5,ram?head:4.7+mass,k,ram).g;
+      pred=pulse(ram?6.2:9.5,ram?head:4.7+mass,k,ram,1e-6,contactPower).g;
       measured=ram?helmets[kind-1].high:fast[kind-4];
     }
     auto [it,fresh]=index.emplace(make_tuple(mass,mm,k),profiles.size());
     if(fresh)profiles.push_back({mass,mm/1000,k});
     fitted<<key<<','<<it->second<<','<<setprecision(10)<<k;
     for(int level:{-1,0,1}){
-      double g=pulse(speed,head,stiffness(level),false).g;
+      double g=pulse(speed,head,stiffness(level),false,1e-6,contactPower).g;
       fitted<<','<<g;
     }
     fitted<<','<<pred<<','<<measured<<'\n';
@@ -68,7 +73,7 @@ int main(){
     // Common paired anatomy, late response, straight and twisting falls.
     for(int draw:{0,3,6,9}){
       for(bool twist:{false,true}){
-        Case c{draw,Surface::Wood,twist,Control::Reflex,false,{p.kg,p.clearance,p.k}};
+        Case c{draw,Surface::Wood,twist,Control::Reflex,false,{p.kg,p.clearance,p.k,contactPower}};
         auto r=simulate(base.get(),c,{24,6,8},G);
         rows<<i<<','<<draw<<','<<twist<<','<<r.firstBody<<','<<r.head<<','<<r.speed<<','<<r.force<<','<<r.specificG<<','<<r.alpha<<','<<1000*r.closure<<','<<(r.closure>=p.clearance)<<'\n';
       }

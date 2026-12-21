@@ -12,6 +12,9 @@ enum class Control { Reflex, Moderate, Soft, Prepared };
 // Effective posterior system fit. Zero mass selects the original bare contact.
 struct Protection {
   double mass = 0, standOff = 0, stiffness = 0;
+  // A linearly growing contact patch on a constant-stress plateau gives
+  // exponent 1. Retain 1.5 for the original law and bare skull.
+  double exponent = 1.5;
 };
 struct Case {
   int draw;
@@ -195,7 +198,7 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
       }
       result.closure = max(result.closure, dep);
       const double k = c.helmet.mass ? c.helmet.stiffness : 25662496.643917758;
-      N = k * pow(dep, 1.5) * max(0., 1 + 1.2 * rate / scale);
+      N = k * pow(dep, c.helmet.exponent) * max(0., 1 + 1.2 * rate / scale);
       double drag =
           -N * a.friction / sqrt(vc[0] * vc[0] + vc[1] * vc[1] + .0009);
       double F[] = {drag * vc[0], drag * vc[1], N};

@@ -16,11 +16,11 @@ struct Pulse {
   double g, depth;
 };
 Pulse pulse(double speed, double mass, double stiffness, bool ram,
-            double dt = 1e-6) {
+            double dt = 1e-6, double exponent = 1.5) {
   double x = 0, v = speed;
   Pulse peak{};
   for (int i = 0; i * dt < .3; i++) {
-    double force = stiffness * pow(x, 1.5) * max(0., 1 + 1.2 * v / speed);
+    double force = stiffness * pow(x, exponent) * max(0., 1 + 1.2 * v / speed);
     peak.g = max(peak.g, force / mass / 9.80665);
     peak.depth = max(peak.depth, x);
     v +=
@@ -31,11 +31,11 @@ Pulse pulse(double speed, double mass, double stiffness, bool ram,
   }
   throw runtime_error("pulse did not separate");
 }
-double fitLow(Bench b, double target) {
+double fitLow(Bench b, double target, double exponent = 1.5) {
   double lo = 1e4, hi = 1e8;
   for (int i = 0; i < 48; i++) {
     double mid = (lo + hi) / 2;
-    if (pulse(3.8, 4.45 + b.mass, mid, true).g < target)
+    if (pulse(3.8, 4.45 + b.mass, mid, true, 1e-6, exponent).g < target)
       lo = mid;
     else
       hi = mid;

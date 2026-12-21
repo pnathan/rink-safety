@@ -13,7 +13,8 @@ b{font-size:1.3em}svg{display:block;max-width:100%;width:200px;height:12px}.note
 <h1>How much can we infer?</h1>
 <p>943 records, 910 eligible entries and 292 distinct mechanical profiles. Each profile gets four paired straight and twisting falls on modeled hardwood. The isolated head drop starts at 5.82 m/s. The articulated fall allows the torso to land first.</p>
 <p class="note"><strong>No concussion probabilities.</strong> Seven entries use a direct posterior linear fit. The other 903 transfer an earlier model estimate. A lower simulated peak alone cannot establish a safer helmet. Repeated records and shared profiles are intentional.</p>
-<p><strong>Faster lab tests</strong> · Median absolute error was 9.2% for this contact law versus 4.4% for simple speed scaling. Scaling won five of seven comparisons. All 2,336 simulated falls had body contact before helmet contact. The isolated drop is the uninterrupted stress test.</p>
+<p><strong>Rear tests at higher speed</strong> · Across nine rear tests, median absolute error was 2.84% with the new plateau law, 9.04% with the previous law and 2.66% with simple speed scaling. The new law performed worse than the previous one at other sites. All 2,336 articulated falls had body contact first.</p>
+<p>The primary numbers use a linear force–closure relationship during compression at fixed relative speed. Compare each result with the previous law below. The two-speed variant fits both lab speeds and has no independent speed check. <a href="https://github.com/pnathan/rink-safety/blob/main/cervical/ESTIMATOR.md">Read the validation study</a></p>
 <details><summary>How to read the numbers and bars</summary>
 <p>The line spans the smallest and largest peak acceleration across eight body simulations. The dot marks the median on a common 0–400 g scale. Bars clip above 400 g. Load and angular acceleration are separate medians. A clearance warning means the model used up the assumed added thickness in at least one run. Disregard those estimates.</p>
 <p>For the three ram fits, brackets after the isolated drop vary the calibration input by one reported SD. The four flat fits lack a spread. For transferred estimates, the isolated result reproduces the earlier stiff-floor drop target by construction. Brackets show its archived scenario range. These are neither confidence intervals nor injury thresholds.</p>
@@ -29,7 +30,7 @@ b{font-size:1.3em}svg{display:block;max-width:100%;width:200px;height:12px}.note
 const records=/*INVENTORY*/, csv=/*SUMMARY*/;
 const $=id=>document.getElementById(id);
 const [header,...lines]=csv.trim().split('\n').map(s=>s.split(','));
-const data=new Map(lines.map(a=>[a[0],Object.fromEntries(header.map((h,i)=>[h,i?+a[i]:a[i]]))]));
+const data=new Map(lines.map(a=>[a[0],Object.fromEntries(header.map((h,i)=>[h,i&&a[i]!==''?+a[i]:a[i]]))]));
 for(const r of records){
  r.tier=r.kind<0?'none':r.kind?'rear':r.key.startsWith('V')?'vt':'prior';
  Object.assign(r,data.get(r.key));
@@ -43,8 +44,8 @@ function card(r){
  if(r.kind<0)return '<article>'+name+'<p>Excluded from the adult shell model.</p>'+link+'</article>';
  const bar='<svg aria-hidden="true"><path stroke="#dae1de" stroke-width="3" d="M0 6H200"/><path stroke="#197060" stroke-width="4" d="M'+scale(r.g_min)+' 6H'+scale(r.g_max)+'"/><circle fill="#132f3a" cy="6" cx="'+scale(r.g_median)+'" r="5"/></svg>';
  const band=r.drop_high>r.drop_low?' ['+round(r.drop_low)+'–'+round(r.drop_high)+']':'';
- const lab=r.kind?'Faster lab check · predicted '+r.check_pred_g.toFixed(1)+' g vs measured '+r.check_lab_g.toFixed(1)+' g':'Transferred estimate · no direct normal rear fit';
- return '<article>'+name+'<div class="metrics"><div>Hardwood<br><b>'+round(r.g_median)+' g</b> ('+round(r.g_min)+'–'+round(r.g_max)+')'+bar+'</div><div>Isolated drop<br><b>'+round(r.drop_mid)+' g</b>'+band+'</div><div>Angular peak<br><b>'+round(r.angular_median_rad_s2)+'</b> rad/s²</div><div>Normal load<br><b>'+(r.force_median_N/1000).toFixed(1)+'</b> kN</div></div><aside>'+lab+'<br>Profile '+r.profile+' · '+r.mass+' g mass ('+r.origin+') · '+r.h+' mm assumed clearance · '+r.body_first+'/8 body first · '+link+'</aside>'+(r.overrun?'<strong>Clearance exceeded in '+r.overrun+' runs</strong>':'')+'</article>';
+ const lab=r.kind?'Plateau law · faster lab check · predicted '+r.check_pred_g.toFixed(1)+' g vs measured '+r.check_lab_g.toFixed(1)+' g':'Transferred estimate · no direct normal rear fit';
+ return '<article>'+name+'<div class="metrics"><div>Hardwood<br><b>'+round(r.g_median)+' g</b> ('+round(r.g_min)+'–'+round(r.g_max)+')'+bar+'</div><div>Isolated drop<br><b>'+round(r.drop_mid)+' g</b>'+band+'</div><div>Angular peak<br><b>'+round(r.angular_median_rad_s2)+'</b> rad/s²</div><div>Normal load<br><b>'+(r.force_median_N/1000).toFixed(1)+'</b> kN</div></div><aside>Previous law · '+round(r.previous_g)+' g hardwood / '+round(r.previous_drop_g)+' g isolated<br>'+(r.kind?'Two-speed fit · '+round(r.two_speed_g)+' g hardwood / '+round(r.two_speed_drop_g)+' g isolated<br>':'')+lab+'<br>Profile '+r.profile+' · '+r.mass+' g mass ('+r.origin+') · '+r.h+' mm assumed clearance · '+r.body_first+'/8 body first · '+link+'</aside>'+(r.overrun?'<strong>Clearance exceeded in '+r.overrun+' runs</strong>':'')+'</article>';
 }
 let filtered=[],limit=30;
 function render(){
