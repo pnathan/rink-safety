@@ -1,3 +1,5 @@
+The current homepage is built by site.mjs. See [the handoff](../cervical/HANDOFF.md). The historical atlas is available at archive.html. Node 20+ is required.
+
 # Rear impact atlas
 
 Run from the checkout root. Restore once into an empty destination with Python 3.12. The static build is standard library only.
@@ -6,7 +8,7 @@ Run from the checkout root. Restore once into an empty destination with Python 3
     python atlas/build.py
     python -m http.server --directory _site 8080
 
-The only Pages payload is _site/index.html. It works offline. Historical clinical scores never enter the generated page. Per-model sources, negative checks and model assumptions are intentionally visible. The repository can remain private. Check Pages eligibility and public visibility before publishing.
+The Pages payload is the full _site directory. It works offline. Historical clinical scores never enter the generated page. Per-model sources, negative checks and model assumptions are intentionally visible. The repository can remain private. Check Pages eligibility and public visibility before publishing.
 
 ## Deployment
 

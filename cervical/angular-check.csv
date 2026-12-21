@@ -1,0 +1,37 @@
+model,site,metric,slow,observed,prediction,error_pct,within_5
+Bont,rear,speed,29.19,43.59,47.6258,9.25852,0
+Bont,rear,acceleration,3033.54,7905.05,4949.46,-37.3886,0
+Bont,rear,fixed-angle,3033.54,7905.05,8075.43,2.15539,1
+Skate-Tec 010,rear,speed,29.25,43.75,47.7237,9.08271,0
+Skate-Tec 010,rear,acceleration,2651.95,6224.81,4326.87,-30.49,0
+Skate-Tec 010,rear,fixed-angle,2651.95,6224.81,7059.62,13.4111,0
+Vitesse MIPS,rear,speed,24.02,37.7,39.1905,3.95365,1
+Vitesse MIPS,rear,acceleration,6089.09,10859.9,9934.83,-8.51855,0
+Vitesse MIPS,rear,fixed-angle,6089.09,10859.9,16209.5,49.2592,0
+Bont,side,speed,24.94,37.59,40.6916,8.25107,0
+Bont,side,acceleration,9053.01,14001.5,14770.7,5.49408,0
+Bont,side,fixed-angle,9053.01,14001.5,24099.6,72.1219,0
+Skate-Tec 010,side,speed,23.72,38.22,38.7011,1.25864,1
+Skate-Tec 010,side,acceleration,7633.23,13739,12454.2,-9.35149,0
+Skate-Tec 010,side,fixed-angle,7633.23,13739,20320,47.9002,0
+Vitesse MIPS,side,speed,27.3,35.35,44.5421,26.0031,0
+Vitesse MIPS,side,acceleration,12109.7,14396.5,19757.9,37.2408,0
+Vitesse MIPS,side,fixed-angle,12109.7,14396.5,32236.6,123.919,0
+Bont,oblique,speed,25.85,41.19,42.1763,2.39455,1
+Bont,oblique,acceleration,8020.13,13239.4,13085.5,-1.16285,1
+Bont,oblique,fixed-angle,8020.13,13239.4,21350,61.2606,0
+Skate-Tec 010,oblique,speed,25.08,39.3,40.92,4.12214,1
+Skate-Tec 010,oblique,acceleration,7472.42,12517.2,12191.8,-2.59904,1
+Skate-Tec 010,oblique,fixed-angle,7472.42,12517.2,19892,58.9173,0
+Vitesse MIPS,oblique,speed,25.99,42.75,42.4047,-0.807633,1
+Vitesse MIPS,oblique,acceleration,10169.8,16572.8,16592.8,0.120908,1
+Vitesse MIPS,oblique,fixed-angle,10169.8,16572.8,27072.5,63.3552,0
+Smith Maze,snow,speed,29,38,37.4583,-1.42544,1
+Smith Maze,snow,acceleration,6100,8750,7879.17,-9.95238,0
+Smith Maze,snow,fixed-angle,6100,8750,10177.3,16.3115,0
+Smith Maze MIPS,snow,speed,27,32,34.875,8.98438,0
+Smith Maze MIPS,snow,acceleration,5400,7050,6975,-1.06383,1
+Smith Maze MIPS,snow,fixed-angle,5400,7050,9009.38,27.7926,0
+Anon Logan,snow,speed,17,26,21.9583,-15.5449,0
+Anon Logan,snow,acceleration,2050,4350,2647.92,-39.1284,0
+Anon Logan,snow,fixed-angle,2050,4350,3420.23,-21.3741,0

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore rear fall simulations, angular head motion and measured helmet tests. Review inputs, errors and evidence limits.">
+<title>Rink Safety · Rear impact study</title><style>/*STYLE*/</style></head>
+<body><header><nav class="wrap"><a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 19a11 11 0 0 1 22 0H6M10 23h15" stroke="currentColor" fill="none" stroke-width="2"/></svg>Rink Safety</a>
+<a href="#results">Results</a><a href="#rotation">Rotation</a><a href="#checks">Validation</a><a href="#methods">Methods</a></nav></header>
+<main id="top">
+<div class="hero"><div class="wrap split">
+<div><div class="eyebrow">Biomechanics &nbsp; / &nbsp; Rear impact study</div>
+<h1>What happens in a backward fall?</h1>
+<p>Compare head motion across 943 helmet and headgear records. The model follows a 225 lb skater onto hardwood, with no arm arrest.</p>
+<a class="button" href="#results">Explore the results ↓</a></div>
+<figure><svg viewBox="0 0 475 335" role="img" aria-label="Schematic of a helmeted head contacting the rink. An upward normal force and horizontal friction force act away from the center of mass.">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#34515d" stroke-width=".7" fill="none"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#ffc16d"/></marker></defs>
+<rect width="475" height="335" fill="url(#grid)"/>
+<g stroke="#95dcd0" stroke-width="2.4" fill="#183b46">
+<path d="M63 241L138 206Q139 151 172 120Q192 101 238 101L255 84 274 103 301 105Q367 119 359 193Q345 259 254 262L174 251 81 293"/>
+<path d="M122 194L207 179Q261 172 304 94Q371 107 387 182Q401 264 288 286L202 281Q128 271 122 194Z" fill="#30655f"/>
+<path d="M129 213Q142 282 259 276Q366 282 378 200Q383 130 310 105" fill="none"/>
+<path d="M156 211L200 220M165 239L220 250M321 134L353 160" stroke-width="6" stroke-linecap="round" stroke="#16333f"/>
+</g>
+<g fill="none" stroke="#dae9e6"><path d="M48 289H435M257 189L285 287" stroke-dasharray="4 5"/><circle cx="257" cy="189" r="8"/><path d="M244 189H270M257 176V202M249 181L137 117H49"/></g>
+<g fill="none" stroke="#ffc16d" stroke-width="3" marker-end="url(#arr)"><path d="M285 287V150"/><path d="M285 287H117"/><path d="M161 89Q243 10 344 76"/></g>
+<circle cx="285" cy="287" r="5" fill="#ffc16d"/>
+<g font-family="system-ui" font-size="15" fill="#ffc16d"><text x="213" y="33">Rotation</text><text x="294" y="145">Normal</text><text x="115" y="311">Friction</text><text x="48" y="109" fill="#dae9e6">Center of mass</text><text x="376" y="311" fill="#dae9e6">Rink</text></g></svg>
+<figcaption>Force directions at contact · schematic, not to scale</figcaption></figure>
+</div></div>
+<div class="wrap">
+<aside><b>Can these results establish concussion risk below 5%?</b> No. The ±5% target below measures prediction error against a laboratory value. It says nothing about the probability of injury.</aside>
+<section id="results"><div class="eyebrow">01 / Compare</div><h2>Helmet results</h2>
+<p>Start with the seven direct rear fits, or search the full inventory. Add up to four records to compare. The same assumptions can produce identical results for different products.</p>
+<div class="filters"><label>Model or brand<input id="query" type="search" placeholder="Search all 943 records"></label>
+<label>Evidence<select id="group"><option value="">All records</option><option value="rear" selected>Direct rear fits</option><option value="transfer">Transferred estimates</option><option value="extra">Hypothetical loads</option></select></label>
+<label>Sport<select id="sport"><option value="">All sports</option></select></label>
+<label>Order by<select id="sort"><option value="key">Catalog</option><option value="name">Name</option><option value="g">Linear peak</option><option value="alpha">Angular acceleration</option><option value="omega">Angular speed</option></select></label></div>
+<div class="tools"><button id="all">All 943</button><button id="skate">Skate &amp; scooter</button><button id="bauer">RE-AKT</button><button id="direct">Rear fits</button><button id="download">Export CSV ↓</button></div>
+<div id="tray" hidden></div><div id="count" aria-live="polite"></div>
+<div id="cards"></div><button id="more">Show more</button>
+<details><summary>Which numbers can I compare?</summary>
+<p>The first three columns summarize eight hardwood simulations with the interface fixed. Each peak has its own median. Open a record to see a separate straight and twisting simulation run individually for that entry. The isolated drop removes the body and assumes 1.7272 m of free descent. Never combine the two scenarios into one score.</p>
+<p>Seven entries have direct rear calibration. Another 903 rely on earlier estimates, including family-level proxies. The other 33 use hypothetical loads only. A youth helmet is not scaled to fit an adult. The fencing mask has no modeled rear coverage. None of these results verify fit, certification, or the performance of a commercial slip system.</p></details></section>
+<section id="rotation"><div class="eyebrow">02 / Mechanics</div><h2>How much does sliding change?</h2>
+<p>Compare the same eight falls with a fixed interface and a hypothetical 12 mm sliding layer. Friction creates a turning moment. An off-center normal force can also turn the head, even with little friction.</p>
+<label>Inspect a record<select id="pick"></select></label>
+<div id="plot"></div>
+<p>Each pair uses identical anatomy, release and floor inputs. The sliding layer is a sensitivity test. A helmet name containing MIPS does not establish its friction, available travel or rotational performance.</p></section>
+<section id="checks"><div class="eyebrow">03 / Evidence</div><h2>Did the predictions meet ±5%?</h2>
+<p>Compare the faster test with an estimate made from the slower test. The linear check uses a compression model. The angular checks use simple speed scaling and cannot validate the sliding layer.</p>
+<div id="checksums"></div>
+<label>Laboratory comparison<select id="metric"><option value="acceleration">Peak angular acceleration · rad/s²</option><option value="speed">Peak angular speed · rad/s</option><option value="fixed-angle">Fixed-angle alternative · rad/s²</option><option value="linear">Peak linear acceleration · g</option></select></label>
+<div id="errorplot"></div>
+<p>Repeated sizes and tests share designs. These are retrospective checks. The laboratory data come from <a href="https://doi.org/10.3390/biomechanics4030034">short-track helmet tests</a> and <a href="https://www.trl.co.uk/uploads/trl/documents/PPR186.pdf">TRL flat drops</a>. The rear checks omit oblique impacts.</p></section>
+<section id="methods"><div class="eyebrow">04 / Reproduce</div><h2>Methods and downloads</h2>
+<div class="links">
+<div><h3>Fall model</h3><a href="Comparison.html">12 motion-capture trials</a><a href="Cervical.html">Segmented neck</a><a href="Cervical-model.html">Cervical equations</a><a href="Model.html">Body and tissue equations</a><a href="bare.html">Bare head</a><a href="surfaces.html">Surface models</a></div>
+<div><h3>Data files</h3><a href="rotation-summary.csv">All 943 records</a><a href="records.csv">Per-record runs</a><a href="rotation-fixed.csv">Fixed interface</a><a href="rotation-slip.csv">Sliding interface</a><a href="angular-check.csv">Angular checks</a><a href="bench-audit.csv">Linear checks</a></div>
+<div><h3>Research archive</h3><a href="handoff.html">Engineering handoff</a><a href="Screen.html">Earlier 910-entry comparison</a><a href="archive.html">Historical atlas and sources</a><a href="review.html">Model audit</a><a href="https://github.com/pnathan/rink-safety">Code on GitHub</a></div></div></section>
+</div></main><footer><div class="wrap">Rink Safety &nbsp; / &nbsp; Research model · No clinical or equipment certification claims <a href="#top">Back to top ↑</a></div></footer>
+<script>const db=/*DATA*/;
+/*APP*/</script></body></html>

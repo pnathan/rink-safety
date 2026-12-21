@@ -51,3 +51,10 @@ plateau-pass: summarize
 	cp body.xml screen.tsv plateau/
 	$(CXX) $(CXXFLAGS) -DPLATEAU screen.cpp -o plateau/solver $(LDLIBS)
 	cd plateau && OMP_NUM_THREADS=8 ./solver && ../summarize
+
+.PHONY: rotation-pass
+rotation-pass: rotation records angular-check rotation-report
+	OMP_NUM_THREADS=8 ./rotation
+	OMP_NUM_THREADS=8 ./records
+	./angular-check
+	./rotation-report

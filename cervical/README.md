@@ -1,3 +1,5 @@
+[Current rotational mechanics and handoff](HANDOFF.md) · Run make rotation-pass for the 943-record study.
+
 # Segmented cervical model
 
 Read MODEL.md alongside BASE.md. Open Cervical.html for the standalone results. Keep Model.html and Cervical-model.html beside it for local links.

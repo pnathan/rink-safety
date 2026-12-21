@@ -1,4 +1,5 @@
 #pragma once
+#include "shear.hpp"
 #include "chain.hpp"
 using namespace cervical;
 #include "neck.hpp"
@@ -15,6 +16,8 @@ struct Protection {
   // A linearly growing contact patch on a constant-stress plateau gives
   // exponent 1. Retain 1.5 for the original law and bare skull.
   double exponent = 1.5;
+  double stroke = 0; // metres of available interface travel
+  bool bottomOut = false; // supplemental uncalibrated pad only
 };
 struct Case {
   int draw;
@@ -46,6 +49,7 @@ struct Anatomy {
         rate(.45 + 1.15 * sample(i, 29)), offset(.02 * sample(i, 31) - .01) {}
 };
 struct Result {
+  double rotation = 0, travel = 0, shearWork = 0, normalTorque = 0, shearTorque = 0;
   double specificG = 0, closure = 0, alpha = 0;
   double jointPeak = 0, opposedMs = 0;
   double firstBody = -1, head = -1, speed = 0, force = 0, clearance = 2,
@@ -148,6 +152,7 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
   Bending spine(m, passive);
   Result result;
   Deck deck;
+  Shear layer;
   Muscle muscle;
   Brain brain(a.radius, G * tissueScale, 3, 10 * dt);
   Vec previous;
@@ -199,9 +204,24 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
       result.closure = max(result.closure, dep);
       const double k = c.helmet.mass ? c.helmet.stiffness : 25662496.643917758;
       N = k * pow(dep, c.helmet.exponent) * max(0., 1 + 1.2 * rate / scale);
-      double drag =
-          -N * a.friction / sqrt(vc[0] * vc[0] + vc[1] * vc[1] + .0009);
+      if (c.helmet.bottomOut) {
+        // Once the assumed pad is fully compressed, add bare contact in parallel.
+        double excess = max(0., dep - c.helmet.standOff);
+        N += 25662496.643917758 * pow(excess, 1.5) * max(0., 1 + 1.2 * rate / scale);
+      }
+      double speedT = hypot(vc[0], vc[1]);
+      double drag = speedT>0 ? -layer.solve(speedT,N,a.friction,c.helmet.stroke,dt*stride)/speedT : 0;
       double F[] = {drag * vc[0], drag * vc[1], N};
+      if (N>0) {
+        result.rotation = max(result.rotation,mju_norm3(v));
+        result.travel = layer.used;
+        result.shearWork = layer.work;
+        // Moments about the skull COM. Component maxima need not coincide.
+        result.normalTorque = max(result.normalTorque, N*hypot(r[0],r[1]));
+        double tangent[3]={F[0],F[1],0}, moment[3];
+        mju_cross(moment,r,tangent);
+        result.shearTorque = max(result.shearTorque,mju_norm3(moment));
+      }
       mj_applyFT(m, d, F, nullptr, pt, h, d->qfrc_applied);
     }
     result.force = max(result.force, N);
@@ -268,7 +288,7 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
     mj_step2(m, d);
     // Raw COM peaks during loaded contact only. MuJoCo spatial
     // acceleration at the body COM includes the gravity correction.
-    if (N > 0 && c.helmet.mass) {
+    if (N > 0) {
       mj_rnePostConstraint(m, d);
       double acc[6];
       mj_objectAcceleration(m, d, mjOBJ_BODY, h, acc, 0);

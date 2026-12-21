@@ -88,7 +88,7 @@ assert len(table('crosscheck.csv'))==29
 payload=dict(vt=vt,ref=ref,match=table('crosscheck.csv'),rho=load('correlations.json'),rows=d,validation=checks_v,snow=table('../research/transfer.csv'))
 page=(root/'index.html').read_text().replace('/*DATA*/',json.dumps(payload,allow_nan=False,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('/*SCRIPT*/',(root/'app.js').read_text())
 assert 'mean_proxy_pct' not in page and '/*DATA*/' not in page
-(site/'index.html').write_text(page)
+(site/'archive.html').write_text(page)
 print(len(d),'entries',len(set(r['s'] for r in d)),'groups',Counter(r['c'] for r in d))
 import runpy
 runpy.run_path(str(root.parent/'review/build.py'))
@@ -102,5 +102,9 @@ runpy.run_path(str(root.parent/'fall/build.py'))
 # Serve the frozen C++ study and its equation reference without running a second solver.
 for filename in ('Human.html','Model.html'):
     (site/filename).write_bytes((root.parent/'human'/filename).read_bytes())
-for filename in ('Cervical.html','Cervical-model.html','Comparison.html','Screen.html'):
+for filename in ('Cervical.html','Cervical-model.html','Comparison.html','Screen.html','handoff.html'):
     (site/filename).write_bytes((root.parent/'cervical'/filename).read_bytes())
+
+# The current interface embeds C++ results. Leave the legacy atlas available.
+import subprocess
+subprocess.run(['node', str(root/'site.mjs')],check=True)

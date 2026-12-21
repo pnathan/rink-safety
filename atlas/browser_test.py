@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     p=b.new_page(viewport={'width':size,'height':850},reduced_motion='reduce')
     errors=[]
     p.on('pageerror',lambda e:errors.append(e))
-    p.goto((Path(__file__).resolve().parents[1]/'_site/index.html').as_uri())
+    p.goto((Path(__file__).resolve().parents[1]/'_site/archive.html').as_uri())
     p.add_style_tag(content='html{scroll-behavior:auto}')
     p.set_default_timeout(3000)
     print(size,p.locator('#count').inner_text(),errors,p.evaluate('document.body.scrollWidth'))
