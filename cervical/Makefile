@@ -31,3 +31,9 @@ comparison: replay forecast posterior
 	./replay
 	./forecast
 	OMP_NUM_THREADS=5 ./posterior
+
+.PHONY: inventory-pass
+inventory-pass: screen summarize
+	OMP_NUM_THREADS=8 ./screen
+	./summarize
+	node render.mjs

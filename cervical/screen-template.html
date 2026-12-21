@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rear falls · Full inventory</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f2;color:#132f3a;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1150px}
+h1{font-size:clamp(28px,5vw,52px);line-height:1.07;margin:.4em 0}header{color:#197060;font-size:.83em;letter-spacing:.1em;font-weight:bold}
+p{max-width:81ch}a{color:#076b64}details,article{background:white;border:1px solid #dae1de;margin:10px 0;padding:15px;border-radius:7px}
+summary{cursor:pointer;font-weight:600}nav,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button,select,input{font:inherit;background:white;border:1px solid #92a8a8;padding:.5em;border-radius:6px;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button:focus{background:#174349;color:white}small,aside{color:#46606a;display:block}
+strong{color:#8b4309}h3{margin:0;font-size:1.07em}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;font-variant-numeric:tabular-nums}
+b{font-size:1.3em}svg{display:block;max-width:100%;width:200px;height:12px}.note{background:#fff1df;padding:12px}#count{font-weight:bold}
+</style>
+<header>RINK SAFETY / 225 LB · 68 IN · REAR FALL</header>
+<h1>How much can we infer?</h1>
+<p>943 records, 910 eligible entries and 292 distinct mechanical profiles. Each profile gets four paired straight and twisting falls on modeled hardwood. The isolated head drop starts at 5.82 m/s. The articulated fall allows the torso to land first.</p>
+<p class="note"><strong>No concussion probabilities.</strong> Seven entries use a direct posterior linear fit. The other 903 transfer an earlier model estimate. A lower simulated peak alone cannot establish a safer helmet. Repeated records and shared profiles are intentional.</p>
+<p><strong>Faster lab tests</strong> · Median absolute error was 9.2% for this contact law versus 4.4% for simple speed scaling. Scaling won five of seven comparisons. All 2,336 simulated falls had body contact before helmet contact. The isolated drop is the uninterrupted stress test.</p>
+<details><summary>How to read the numbers and bars</summary>
+<p>The line spans the smallest and largest peak acceleration across eight body simulations. The dot marks the median on a common 0–400 g scale. Bars clip above 400 g. Load and angular acceleration are separate medians. A clearance warning means the model used up the assumed added thickness in at least one run. Disregard those estimates.</p>
+<p>For the three ram fits, brackets after the isolated drop vary the calibration input by one reported SD. The four flat fits lack a spread. For transferred estimates, the isolated result reproduces the earlier stiff-floor drop target by construction. Brackets show its archived scenario range. These are neither confidence intervals nor injury thresholds.</p>
+<p>Rear oblique, NSW and hockey data describe the earlier evidence. This pass reduces each profile to helmet mass, assumed clearance and a single normal stiffness. MIPS and other relative motion mechanisms are unresolved. The same prior friction draws apply across products. An airbag result presumes its stated deployment condition. VT records reuse family estimates and never use STAR scores as physical inputs.</p>
+<p><a href="Comparison.html">Descent validation</a> · <a href="https://github.com/pnathan/rink-safety/blob/main/cervical/SCREEN.md">Equations and limitations</a> · <a href="index.html">Earlier atlas</a></p></details>
+<nav><button id="rear">Seven rear fits</button><button id="skate">Skate &amp; scooter</button><button id="bauer">Bauer RE-AKT</button><button id="all">All records</button><button id="export">Export filtered CSV</button></nav>
+<div class="filters"><input type="search" id="q" placeholder="Search model or brand" aria-label="Search model or brand">
+<select id="sport" aria-label="Sport"><option value="">All sports</option></select>
+<select id="tier" aria-label="Fit type"><option value="">All evidence</option><option value="rear" selected>Direct posterior fit</option><option value="prior">Transferred estimate</option><option value="vt">VT family</option><option value="none">Excluded</option></select>
+<select id="order" aria-label="Sort"><option value="key">Inventory order</option><option value="name">Name</option><option value="g_median">Median g ↑</option><option value="drop_mid">Isolated g ↑</option></select></div>
+<p id="count" aria-live="polite"></p><section id="results"></section><button id="more">Show more</button>
+<script>
+const records=/*INVENTORY*/, csv=/*SUMMARY*/;
+const $=id=>document.getElementById(id);
+const [header,...lines]=csv.trim().split('\n').map(s=>s.split(','));
+const data=new Map(lines.map(a=>[a[0],Object.fromEntries(header.map((h,i)=>[h,i?+a[i]:a[i]]))]));
+for(const r of records){
+ r.tier=r.kind<0?'none':r.kind?'rear':r.key.startsWith('V')?'vt':'prior';
+ Object.assign(r,data.get(r.key));
+}
+for(const s of [...new Set(records.map(r=>r.sport))].sort())$('sport').add(new Option(s,s));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const round=Math.round, scale=x=>Math.min(199,x/2);
+function card(r){
+ const name='<h3>'+esc(r.name)+'</h3><small>'+esc(r.key+' · '+r.sport+' · '+r.evidence)+'</small>';
+ const link=r.url?'<a href="'+esc(r.url)+'">Source</a>':'';
+ if(r.kind<0)return '<article>'+name+'<p>Excluded from the adult shell model.</p>'+link+'</article>';
+ const bar='<svg aria-hidden="true"><path stroke="#dae1de" stroke-width="3" d="M0 6H200"/><path stroke="#197060" stroke-width="4" d="M'+scale(r.g_min)+' 6H'+scale(r.g_max)+'"/><circle fill="#132f3a" cy="6" cx="'+scale(r.g_median)+'" r="5"/></svg>';
+ const band=r.drop_high>r.drop_low?' ['+round(r.drop_low)+'–'+round(r.drop_high)+']':'';
+ const lab=r.kind?'Faster lab check · predicted '+r.check_pred_g.toFixed(1)+' g vs measured '+r.check_lab_g.toFixed(1)+' g':'Transferred estimate · no direct normal rear fit';
+ return '<article>'+name+'<div class="metrics"><div>Hardwood<br><b>'+round(r.g_median)+' g</b> ('+round(r.g_min)+'–'+round(r.g_max)+')'+bar+'</div><div>Isolated drop<br><b>'+round(r.drop_mid)+' g</b>'+band+'</div><div>Angular peak<br><b>'+round(r.angular_median_rad_s2)+'</b> rad/s²</div><div>Normal load<br><b>'+(r.force_median_N/1000).toFixed(1)+'</b> kN</div></div><aside>'+lab+'<br>Profile '+r.profile+' · '+r.mass+' g mass ('+r.origin+') · '+r.h+' mm assumed clearance · '+r.body_first+'/8 body first · '+link+'</aside>'+(r.overrun?'<strong>Clearance exceeded in '+r.overrun+' runs</strong>':'')+'</article>';
+}
+let filtered=[],limit=30;
+function render(){
+ const t=$('tier').value,s=$('sport').value,q=$('q').value.toLowerCase().trim(),k=$('order').value;
+ filtered=records.filter(r=>(!t||t===r.tier)&&(!s||s===r.sport)&&r.name.toLowerCase().includes(q));
+ if(k!=='key')filtered.sort((a,b)=>k==='name'?a.name.localeCompare(b.name):(a[k]??Infinity)-(b[k]??Infinity));
+ $('count').textContent=filtered.length+' records · '+new Set(filtered.filter(r=>r.kind>=0).map(r=>r.profile)).size+' mechanical profiles';
+ $('results').innerHTML=filtered.slice(0,limit).map(card).join('');
+ $('more').hidden=filtered.length<=limit;
+}
+function view(t='',s='',q=''){
+ $('tier').value=t;$('sport').value=s;$('q').value=q;limit=30;render();
+}
+for(const el of document.querySelectorAll('input, select'))el.oninput=()=>{limit=30;render()};
+$('rear').onclick=()=>view('rear');$('skate').onclick=()=>view('','Skate & scooter');
+$('bauer').onclick=()=>view('','','RE-AKT');$('all').onclick=()=>view();
+$('more').onclick=()=>{limit+=50;render()};
+$('export').onclick=()=>{
+ const keys=['name','sport','tier','evidence','url','mass','origin','h',...header];
+ const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const text=[keys.join(','),...filtered.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='rink-screen.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+render();
+</script></html>

@@ -102,5 +102,5 @@ runpy.run_path(str(root.parent/'fall/build.py'))
 # Serve the frozen C++ study and its equation reference without running a second solver.
 for filename in ('Human.html','Model.html'):
     (site/filename).write_bytes((root.parent/'human'/filename).read_bytes())
-for filename in ('Cervical.html','Cervical-model.html','Comparison.html'):
+for filename in ('Cervical.html','Cervical-model.html','Comparison.html','Screen.html'):
     (site/filename).write_bytes((root.parent/'cervical'/filename).read_bytes())

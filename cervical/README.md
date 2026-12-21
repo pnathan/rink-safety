@@ -25,3 +25,5 @@ The sensitivity command rebuilds the local-only results under unrestricted. The 
 
 A simulation exceeding its calibration range remains an extrapolation regardless of numerical convergence. Reporting a percentage of cases does not give a participant's probability of injury.
 See [Comparison.md](Comparison.md) for the 600 Hz marker study and three coupled helmet tests. Run make capture then make comparison.
+
+See [SCREEN.md](SCREEN.md) for the full inventory pass. Run make inventory-pass with the pinned input tables.
