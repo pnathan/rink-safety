@@ -24,3 +24,4 @@ The sensitivity command rebuilds the local-only results under unrestricted. The 
 - checks.csv test 0 halves integration steps, 1 changes to the wide fit, 2 and 3 shift the fitted shear modulus to 75% and 125%. The baseline and changed columns give peak modeled tissue outputs. unrestricted/ repeats these diagnostics without the new whole-neck end resistance.
 
 A simulation exceeding its calibration range remains an extrapolation regardless of numerical convergence. Reporting a percentage of cases does not give a participant's probability of injury.
+See [Comparison.md](Comparison.md) for the 600 Hz marker study and three coupled helmet tests. Run make capture then make comparison.

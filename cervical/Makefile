@@ -21,3 +21,13 @@ sensitivity:
 	cd unrestricted && OMP_NUM_THREADS=5 ./main
 spec:
 	pandoc MODEL.md --from=gfm+tex_math_dollars --mathml --standalone --metadata title='Cervical mechanics' -o Cervical-model.html
+
+.PHONY: capture comparison
+capture:
+	curl --retry 3 -fsSL 'https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0258923.s003' -o S3.xlsx
+	echo 'cdff3fc4babe124943a869f2cea571c7169d29b3964102d4fb0e5fed547929cf  S3.xlsx' | sha256sum -c -
+	unzip -oq S3.xlsx 'xl/worksheets/sheet*.xml' -d raw
+comparison: replay forecast posterior
+	./replay
+	./forecast
+	OMP_NUM_THREADS=5 ./posterior

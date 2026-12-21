@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Backward falls and posterior helmet tests</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Backward falls and posterior helmet tests</h1>
+</header>
+<style>
+body{max-width:55rem;font:17px/1.6 system-ui;color:#193242;background:#fbfcfa;margin:auto;padding:4vw}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{margin-top:2em;border-top:2px solid #14867b;padding-top:.6em}a,strong{color:#006a63}table{font-size:94%;font-variant-numeric:tabular-nums;display:block;overflow:auto}td,th{padding:.45rem .65rem;border-bottom:1px solid #ccd9d9}summary{cursor:pointer;font-weight:bold}pre{overflow:auto}
+</style>
+<p><strong>Limited evidence for short-term descent. No validated
+probability of concussion.</strong> Even the best short forecast here
+concerns displacement. It cannot establish the forces or head rotation
+at a hardwood strike.</p>
+<p><a
+href="https://github.com/pnathan/rink-safety/tree/main/cervical">Source,
+inputs and individual runs</a> · <a href="Cervical-model.html">Neck
+equations</a> · <a href="Cervical.html">Earlier calibration</a></p>
+<h2 id="how-far-does-the-head-travel">How far does the head travel?</h2>
+<p>I reconstructed 12 backward falls from <a
+href="https://doi.org/10.1371/journal.pone.0258923.s003">Shishov et al.,
+PLOS ONE, S3</a>. The <a
+href="https://doi.org/10.1371/journal.pone.0258923">experiment</a> used
+a 30 cm mat and helmets. The full study included just three adults.
+Repeated falls share subjects. Trials 1–6 used platform perturbations
+and 7–12 were self-initiated.</p>
+<p>The forecast starts when the shoulder has descended 25 cm. It then
+runs without further marker input. The table gives mean Euclidean error
+in head displacement, with equal weight per trial. Lower is better.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Horizon</th>
+<th style="text-align: right;">Articulated</th>
+<th style="text-align: right;">Constant velocity</th>
+<th style="text-align: right;">Gravity only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50 ms</td>
+<td style="text-align: right;">1.03 cm</td>
+<td style="text-align: right;">1.51 cm</td>
+<td style="text-align: right;">0.90 cm</td>
+</tr>
+<tr class="even">
+<td>100 ms</td>
+<td style="text-align: right;">1.87 cm</td>
+<td style="text-align: right;">4.94 cm</td>
+<td style="text-align: right;">2.28 cm</td>
+</tr>
+<tr class="odd">
+<td>150 ms</td>
+<td style="text-align: right;">3.34 cm</td>
+<td style="text-align: right;">10.69 cm</td>
+<td style="text-align: right;">4.42 cm</td>
+</tr>
+</tbody>
+</table>
+<p>At 150 ms, the largest miss was 8.29 cm. The model improves on
+gravity at 100 and 150 ms on average. Gravity is competitive over 50 ms.
+This is an exploratory comparison. I examined shorter forecasts before
+choosing the initialization. The 150 ms check extends the horizon on the
+same trials. There is no independent participant holdout.</p>
+<details>
+<summary>
+Inspect every 150 ms forecast
+</summary>
+<table>
+<thead>
+<tr class="header">
+<th>Trial</th>
+<th style="text-align: right;">Observed drop</th>
+<th style="text-align: right;">Predicted drop</th>
+<th style="text-align: right;">2D error</th>
+<th style="text-align: right;">Gravity error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">50.0 cm</td>
+<td style="text-align: right;">46.3 cm</td>
+<td style="text-align: right;">5.5 cm</td>
+<td style="text-align: right;">6.4 cm</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">47.9 cm</td>
+<td style="text-align: right;">50.4 cm</td>
+<td style="text-align: right;">2.5 cm</td>
+<td style="text-align: right;">2.9 cm</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">44.6 cm</td>
+<td style="text-align: right;">43.8 cm</td>
+<td style="text-align: right;">5.0 cm</td>
+<td style="text-align: right;">6.9 cm</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">35.4 cm</td>
+<td style="text-align: right;">37.6 cm</td>
+<td style="text-align: right;">8.3 cm</td>
+<td style="text-align: right;">9.1 cm</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">42.3 cm</td>
+<td style="text-align: right;">46.2 cm</td>
+<td style="text-align: right;">5.1 cm</td>
+<td style="text-align: right;">3.1 cm</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td style="text-align: right;">43.7 cm</td>
+<td style="text-align: right;">43.1 cm</td>
+<td style="text-align: right;">1.0 cm</td>
+<td style="text-align: right;">5.4 cm</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td style="text-align: right;">31.8 cm</td>
+<td style="text-align: right;">32.6 cm</td>
+<td style="text-align: right;">1.8 cm</td>
+<td style="text-align: right;">4.3 cm</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td style="text-align: right;">32.8 cm</td>
+<td style="text-align: right;">32.8 cm</td>
+<td style="text-align: right;">1.1 cm</td>
+<td style="text-align: right;">3.7 cm</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td style="text-align: right;">32.4 cm</td>
+<td style="text-align: right;">29.0 cm</td>
+<td style="text-align: right;">3.6 cm</td>
+<td style="text-align: right;">3.5 cm</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td style="text-align: right;">48.8 cm</td>
+<td style="text-align: right;">49.7 cm</td>
+<td style="text-align: right;">2.9 cm</td>
+<td style="text-align: right;">2.5 cm</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td style="text-align: right;">47.8 cm</td>
+<td style="text-align: right;">49.6 cm</td>
+<td style="text-align: right;">1.9 cm</td>
+<td style="text-align: right;">2.3 cm</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td style="text-align: right;">43.3 cm</td>
+<td style="text-align: right;">44.5 cm</td>
+<td style="text-align: right;">1.3 cm</td>
+<td style="text-align: right;">2.8 cm</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="what-the-neck-contributes">What the neck contributes</h3>
+<p>A separate replay supplies the measured shoulder trajectory and torso
+direction throughout. It asks how well the neck predicts the helmet
+marker during the first 60 cm of shoulder descent. This is easier than
+an autonomous fall forecast. The first six trials selected the lowest
+flexor drive in the grid (zero), a warning about identifiability.
+Results below use the six self-initiated trials.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Mean trajectory RMSE</th>
+<th style="text-align: right;">Peak downward speed MAE</th>
+<th style="text-align: right;">Peak backward speed MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Segmented</td>
+<td style="text-align: right;">7.03 cm</td>
+<td style="text-align: right;">0.063 m/s</td>
+<td style="text-align: right;">0.371 m/s</td>
+</tr>
+<tr class="even">
+<td>Rigid</td>
+<td style="text-align: right;">7.70 cm</td>
+<td style="text-align: right;">0.054 m/s</td>
+<td style="text-align: right;">0.329 m/s</td>
+</tr>
+<tr class="odd">
+<td>Segmented, drive 0.445</td>
+<td style="text-align: right;">8.26 cm</td>
+<td style="text-align: right;">0.055 m/s</td>
+<td style="text-align: right;">0.355 m/s</td>
+</tr>
+</tbody>
+</table>
+<p>The rigid baseline beats the fitted neck on both speed errors. Trials
+10 and 11 exceed 12 cm RMS error each. Halving the integration step
+changes mean trajectory error by under 0.01 mm. Marker geometry, unknown
+muscle control and posture remain material. No skull rotation or brain
+strain was measured here.</p>
+<h2 id="what-survives-a-faster-helmet-test">What survives a faster
+helmet test?</h2>
+<p><a href="https://doi.org/10.3390/biomechanics4030034">The independent
+short-track study</a> used a pneumatic ram against a Hybrid III head and
+neck. I fitted one effective compression coefficient per helmet to the
+posterior 3.8 m/s mean and predicted the 6.2 m/s mean. The higher speed
+was already known from earlier work and was excluded from the
+coefficient fit. Reported spreads are experimental SD.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Helmet</th>
+<th style="text-align: right;">3.8 m/s</th>
+<th style="text-align: right;">6.2 m/s measured</th>
+<th style="text-align: right;">Predicted</th>
+<th style="text-align: right;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Skate-Tec 010</td>
+<td style="text-align: right;">85.69 g</td>
+<td style="text-align: right;">147.54 ± 6.17 g</td>
+<td style="text-align: right;">154.19 g</td>
+<td style="text-align: right;">+4.5%</td>
+</tr>
+<tr class="even">
+<td>Bont short track</td>
+<td style="text-align: right;">90.15 g</td>
+<td style="text-align: right;">170.40 ± 3.71 g</td>
+<td style="text-align: right;">162.22 g</td>
+<td style="text-align: right;">−4.8%</td>
+</tr>
+<tr class="odd">
+<td>Louis Garneau Vitesse MIPS</td>
+<td style="text-align: right;">105.52 g</td>
+<td style="text-align: right;">170.50 ± 14.49 g</td>
+<td style="text-align: right;">189.88 g</td>
+<td style="text-align: right;">+11.4%</td>
+</tr>
+</tbody>
+</table>
+<p>All three central predictions miss the measured mean by more than one
+reported SD. At 6.2 m/s the posterior angular speeds were 43.75, 43.59
+and 37.70 rad/s respectively. Skate-Tec had the lowest angular
+acceleration (6,225 rad/s²) and Vitesse the highest (10,860 rad/s²). The
+linear fit cannot reproduce slip-layer mechanics or establish a clinical
+ordering.</p>
+<h2 id="two-different-fall-questions">Two different fall questions</h2>
+<p><strong>Uninterrupted drop.</strong> The isolated head travels 1.7272
+m vertically and reaches 5.82 m/s. This stress test has rigid support
+and no neck, torso, skating speed or twist. The central head mass is
+4.45 kg. Brackets span nine combinations of head mass and low-speed fit.
+A free head cannot represent a 225 lb person transmitting momentum
+through the neck.</p>
+<p><strong>Articulated fall.</strong> The 225 lb body falls backward
+onto the compliant hardwood model with late reflexes and no arm arrest.
+All 288 primary cases hit with the body before the helmet. Each product
+has 24 anatomy and release draws, straight and twisting motion, and 20
+or 30 mm assumed added clearance. The columns give medians and empirical
+5th–95th percentile bounds (nearest ranks 5 and 92). They are scenario
+spreads. They omit uncertainty in model form.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Helmet</th>
+<th style="text-align: right;">Free drop, g</th>
+<th style="text-align: right;">Hardwood, g</th>
+<th style="text-align: right;">Hardwood angular acceleration,
+krad/s²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Skate-Tec 010</td>
+<td style="text-align: right;">164 [153–178]</td>
+<td style="text-align: right;">112 [89–130]</td>
+<td style="text-align: right;">7.46 [5.47–10.16]</td>
+</tr>
+<tr class="even">
+<td>Bont</td>
+<td style="text-align: right;">172 [162–186]</td>
+<td style="text-align: right;">117 [93–136]</td>
+<td style="text-align: right;">7.70 [5.66–10.61]</td>
+</tr>
+<tr class="odd">
+<td>Vitesse MIPS</td>
+<td style="text-align: right;">202 [188–219]</td>
+<td style="text-align: right;">131 [105–153]</td>
+<td style="text-align: right;">8.25 [6.06–11.77]</td>
+</tr>
+</tbody>
+</table>
+<p>The force law assumes the same friction treatment for all three.
+Angular outputs are particularly speculative. None exhausted the entire
+assumed clearance, which may overstate available crush. Across 48 paired
+refinements the largest linear peak change was 0.24% or less. These are
+unfiltered contact peaks. The helmet fits share an unmeasured
+contribution from the impact apparatus. Direct transference to a floor
+is uncertain.</p>
+<p><strong>Decision boundary.</strong> Skate-Tec 010 merits a physical
+rear-drop comparison with Bont and Vitesse. This research neither
+establishes suitability for roller skating nor demonstrates a risk below
+5%. The missing test is a rear impact at realistic angles on an
+instrumented rink assembly with simultaneous head and T1 kinematics,
+measured helmet compression and a separate validation set. A clinical
+outcome model would still require injury data.</p>
+<h2 id="reproduction-and-equations">Reproduction and equations</h2>
+<p>Use the existing C++20 build with MuJoCo 4.2.0 in the cervical
+directory. The capture target downloads the pinned 600 Hz spreadsheet
+and checks its SHA-256. Keep the workbook for offline runs. The
+comparison target regenerates the numerical tables. This page is a
+frozen summary.</p>
+<pre><code>export MUJOCO=/opt/mujoco
+make capture
+make comparison</code></pre>
+<p><strong>Marker processing.</strong> Use sagittal bilateral means and
+fall initiation indexed from frame one. Lower-body markers use one side
+if the other is absent. The forecast fits each position on the last 61
+samples with basis 1, k, k²−310 for k from −30 to 30. Evaluate position
+and derivative at 30, multiplying derivative by 600. For each
+inferior-to-superior vector (x,z), pitch is atan2(x,z) and rate is
+(zẋ−xż)/(x²+z²). Difference adjacent tilts for hip and knee angles.
+Align pelvis to trunk, split head–shoulder relative tilt equally over
+eight joints, start feet flat and lift the lowest wheel to the plane.
+Marker lengths differ from the fixed skeleton. Match displacement from
+the starting head point. The initial velocity correction adds measured
+minus modeled head velocity to root translation. It can change foot
+slip.</p>
+<p><strong>forecast.csv</strong> has modes 0–3. Even modes have passive
+legs, odd modes apply 116.25 N m trunk flexion, −116.25 N m at each hip
+and 73.5 N m at each knee. Modes 0–1 match pelvis velocity and 2–3 match
+head velocity. The main table uses 3. The forecast uses draw zero, mat
+body contacts, no head contact force, no moving platform after
+initialization, no helmet mass and no active neck moment. Integrate at 6
+kHz. Its scope ends during descent. The contact simulations use a
+different late-response strategy and start from standing.</p>
+<p><strong>accuracy.csv</strong> modes 0 through 6 are fitted drive,
+rigid comparison, zero drive, double numerical frequency, narrower
+smoothing, wider smoothing and moderate drive. Errors in speed are
+predicted minus observed. <strong>trajectory.csv</strong> contains
+predicted and observed marker coordinates. Centered triangular weights
+(n+1−|k|)/(n+1)² for |k|≤n use n=30, with 20 and 40 as alternatives.
+Compute peak velocities over 40 ms centered differences. This replay is
+offline. With shoulder S, trunk rotation R relative to initiation,
+initial shoulder-to-marker vector u and model resting head vector r,
+prescribe neck base S+R(u−r). Subtract its centered second difference
+from gravity. Apply measured trunk angle at the lowest hinge. The rigid
+comparator is S+Ru. Both share marker initialization. Integrate 16 steps
+per frame. Fit mean planar position RMSE over drives 0 to 1 in steps of
+0.05. Use the existing 24, 6, 8 neck parameters without the post-impact
+boost during descent.</p>
+<p><strong>ram.csv and unbroken.csv</strong> use closure d and incoming
+speed v. For positive closure set F = K d^1.5 max(0, 1+1.2 ḋ/v). Ram
+closure acceleration is −F(1/19.82 + 1/m), where m includes head and
+helmet. For the drop use 9.80665−F/m. Begin at zero closure and speed v.
+Use semi-implicit Euler at 1 µs until separation. Solve K by 48
+bisections for each low-speed mean and ±1 SD. Drop head masses are 3.8,
+4.45 and 5 kg. K absorbs shell, liner, padding and rig response. It is
+not a measured material modulus.</p>
+<p><strong>coupled.csv</strong> replaces the bare contact coefficient
+with the fitted K, shifts the ellipsoid support down by clearance h and
+adds helmet inertia 2mₕ(0.1+h/2)²/3 about each principal axis. The
+original compliant floor and full articulated equations remain active.
+Closure is relative to the moving deck. The rate denominator is the
+first normal closing speed with a 0.75 m/s floor. Peak resultant
+specific acceleration and angular acceleration are sampled at the skull
+COM during loaded contact. The 10 µs rows repeat the first four draws
+per product and geometry. See <a href="Cervical-model.html">full
+cervical specification</a> and <a href="Model.html">underlying fall
+mechanics</a>.</p>
+</body>
+</html>

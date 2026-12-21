@@ -9,12 +9,17 @@ using namespace cervical;
 #include <sstream>
 enum class Surface { Rigid, Wood, Mat };
 enum class Control { Reflex, Moderate, Soft, Prepared };
+// Effective posterior system fit. Zero mass selects the original bare contact.
+struct Protection {
+  double mass = 0, standOff = 0, stiffness = 0;
+};
 struct Case {
   int draw;
   Surface floor;
   bool twist;
   Control drive;
   bool recess;
+  Protection helmet{};
 };
 double sample(int i, int b) {
   double s = 0, f = 1.;
@@ -38,6 +43,7 @@ struct Anatomy {
         rate(.45 + 1.15 * sample(i, 29)), offset(.02 * sample(i, 31) - .01) {}
 };
 struct Result {
+  double specificG = 0, closure = 0, alpha = 0;
   double jointPeak = 0, opposedMs = 0;
   double firstBody = -1, head = -1, speed = 0, force = 0, clearance = 2,
          maxAngle = 0, omega = 0, peak = 0, time = 0, pre = 0, activation = 0,
@@ -82,9 +88,14 @@ struct Motion {
                                 : c.floor == Surface::Wood ? .008
                                                            : .021;
     }
+    // Approximate a concentric thin shell rigidly carried by the skull.
+    m->body_mass[head] += c.helmet.mass;
+    for (int axis = 0; axis < 3; ++axis)
+      m->body_inertia[3 * head + axis] +=
+          2. / 3 * c.helmet.mass * pow(.10 + c.helmet.standOff / 2, 2);
     mj_setConst(m, d);
     mj_resetData(m, d);
-    check(abs(mj_getTotalmass(m) - 225 * .45359237) < 1e-7, "mass");
+    check(abs(mj_getTotalmass(m) - c.helmet.mass - 225 * .45359237) < 1e-7, "mass");
     d->qpos[2] = .955;
     d->qpos[3] = cos(a.lean / 2);
     d->qpos[5] = -sin(a.lean / 2);
@@ -156,6 +167,7 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
     loc[2] += a.offset;
     double r[3], pt[3], v[6], vc[3], w[3];
     mju_mulMatVec3(r, R, loc);
+    r[2] -= c.helmet.standOff;
     mju_add3(pt, x, r);
     mj_objectVelocity(m, d, mjOBJ_BODY, h, v, 0);
     mju_cross(vc, v, r);
@@ -181,7 +193,9 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
         result.horizontal = hypot(v[3], v[4]);
         scale = max(.75, rate);
       }
-      N = 25662496.643917758 * pow(dep, 1.5) * max(0., 1 + 1.2 * rate / scale);
+      result.closure = max(result.closure, dep);
+      const double k = c.helmet.mass ? c.helmet.stiffness : 25662496.643917758;
+      N = k * pow(dep, 1.5) * max(0., 1 + 1.2 * rate / scale);
       double drag =
           -N * a.friction / sqrt(vc[0] * vc[0] + vc[1] * vc[1] + .0009);
       double F[] = {drag * vc[0], drag * vc[1], N};
@@ -249,6 +263,15 @@ Result simulate(const mjModel *base, Case c, Parameters passive, double G,
     }
     ticks += stride;
     mj_step2(m, d);
+    // Raw COM peaks during loaded contact only. MuJoCo spatial
+    // acceleration at the body COM includes the gravity correction.
+    if (N > 0 && c.helmet.mass) {
+      mj_rnePostConstraint(m, d);
+      double acc[6];
+      mj_objectAcceleration(m, d, mjOBJ_BODY, h, acc, 0);
+      result.specificG = max(result.specificG, mju_norm3(acc + 3) / 9.80665);
+      result.alpha = max(result.alpha, mju_norm3(acc));
+    }
     deck.step(c.floor, dt * stride, N, scale);
     check(d->time > t && isfinite(q) && isfinite(N), "unstable integration");
   }
