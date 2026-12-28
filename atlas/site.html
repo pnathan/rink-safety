@@ -3,58 +3,80 @@
 <meta name="description" content="Explore rear fall simulations, angular head motion and measured helmet tests. Review inputs, errors and evidence limits.">
 <title>Rink Safety · Rear impact study</title><style>/*STYLE*/</style></head>
 <body><header><nav class="wrap"><a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 19a11 11 0 0 1 22 0H6M10 23h15" stroke="currentColor" fill="none" stroke-width="2"/></svg>Rink Safety</a>
-<a href="#results">Results</a><a href="#rotation">Rotation</a><a href="#checks">Validation</a><a href="#methods">Methods</a></nav></header>
+<a href="#simulator">Simulator</a><a href="#envelope">Safety envelope</a><a href="#results">Helmet results</a><a href="#checks">Validation</a></nav></header>
 <main id="top">
-<div class="hero"><div class="wrap split">
-<div><div class="eyebrow">Biomechanics &nbsp; / &nbsp; Rear impact study</div>
-<h1>What happens in a backward fall?</h1>
-<p>Compare head motion across 943 helmet and headgear records. The model follows a 225 lb skater onto hardwood, with no arm arrest.</p>
-<a class="button" href="#results">Explore the results ↓</a></div>
-<figure><svg viewBox="0 0 475 335" role="img" aria-label="Schematic of a helmeted head contacting the rink. An upward normal force and horizontal friction force act away from the center of mass.">
-<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#34515d" stroke-width=".7" fill="none"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#ffc16d"/></marker></defs>
-<rect width="475" height="335" fill="url(#grid)"/>
-<g stroke="#95dcd0" stroke-width="2.4" fill="#183b46">
-<path d="M63 241L138 206Q139 151 172 120Q192 101 238 101L255 84 274 103 301 105Q367 119 359 193Q345 259 254 262L174 251 81 293"/>
-<path d="M122 194L207 179Q261 172 304 94Q371 107 387 182Q401 264 288 286L202 281Q128 271 122 194Z" fill="#30655f"/>
-<path d="M129 213Q142 282 259 276Q366 282 378 200Q383 130 310 105" fill="none"/>
-<path d="M156 211L200 220M165 239L220 250M321 134L353 160" stroke-width="6" stroke-linecap="round" stroke="#16333f"/>
-</g>
-<g fill="none" stroke="#dae9e6"><path d="M48 289H435M257 189L285 287" stroke-dasharray="4 5"/><circle cx="257" cy="189" r="8"/><path d="M244 189H270M257 176V202M249 181L137 117H49"/></g>
-<g fill="none" stroke="#ffc16d" stroke-width="3" marker-end="url(#arr)"><path d="M285 287V150"/><path d="M285 287H117"/><path d="M161 89Q243 10 344 76"/></g>
-<circle cx="285" cy="287" r="5" fill="#ffc16d"/>
-<g font-family="system-ui" font-size="15" fill="#ffc16d"><text x="213" y="33">Rotation</text><text x="294" y="145">Normal</text><text x="115" y="311">Friction</text><text x="48" y="109" fill="#dae9e6">Center of mass</text><text x="376" y="311" fill="#dae9e6">Rink</text></g></svg>
-<figcaption>Force directions at contact · schematic, not to scale</figcaption></figure>
-</div></div>
-<div class="wrap">
-<aside><b>Can these results establish concussion risk below 5%?</b> No. The ±5% target below measures prediction error against a laboratory value. It says nothing about the probability of injury.</aside>
-<section id="results"><div class="eyebrow">01 / Compare</div><h2>Helmet results</h2>
-<p>Start with the seven direct rear fits, or search the full inventory. Add up to four records to compare. The same assumptions can produce identical results for different products.</p>
+<section class="hero" id="simulator" aria-labelledby="hero-title"><div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Rear impact research · Hardwood rink</p>
+<h1 id="hero-title">Anatomy of a<br class="desktop-break"> backward fall</h1>
+<p>Follow the impact from the first loss of balance to head contact. The body model represents a 225 lb skater falling without using their arms to break the fall. Compare results across 943 helmet and headgear records.</p>
+<div class="hero-actions"><a class="button" href="#results">Compare helmets <span aria-hidden="true">↓</span></a><a href="#mechanism">How concussion happens ↓</a></div>
+</div>
+<div class="sim-panel">
+<div class="sim-top"><span>Impact simulator</span><span class="sim-badge">Schematic</span></div>
+<div id="scenario-options" class="scenario-options" role="group" aria-label="Impact scenario"></div>
+<div class="scene-board" id="scene-board"></div>
+<div class="playback">
+<button id="play" type="button">Play</button>
+<label class="timeline-label"><span class="visually-hidden">Animation progress</span><input id="timeline" type="range" min="0" max="1000" value="0"></label>
+<span id="stage-number" aria-hidden="true"></span>
+</div>
+<div class="sim-caption"><strong id="stage"></strong><p id="scenario-description"></p></div>
+</div>
+</div></section>
+<div class="wrap study">
+<section id="mechanism" aria-labelledby="mechanism-title">
+<div class="section-intro"><div><div class="eyebrow">Injury mechanism</div><h2 id="mechanism-title">From impact to brain strain</h2></div><p>A blow to the head, neck, or body can set the head in rapid motion. This study focuses on a backward fall with rear head contact. <a href="https://bjsm.bmj.com/content/57/11/695">Amsterdam concussion consensus ↗</a></p></div>
+<div class="process">
+<div><span>01</span><h3>The body hits first</h3><p>In the paired hardwood simulations, the body lands before the rear of the head. Motion through the torso and neck changes how fast and at what angle the head arrives.</p></div>
+<div><span>02</span><h3>The head translates and turns</h3><p>The floor pushes up. An off-center push and tangential friction both create torque. A helmet liner can spread deceleration over more travel. A sliding layer can change the frictional moment.</p></div>
+<div><span>03</span><h3>Brain tissue deforms</h3><p>Rapid head motion can stretch brain tissue and disrupt how it functions. Linear acceleration, angular acceleration, and angular speed describe different parts of that motion. <a href="https://www.cdc.gov/heads-up/about/index.html">CDC concussion basics ↗</a></p></div>
+</div>
+</section>
+<section id="envelope" aria-labelledby="envelope-title">
+<div class="section-intro"><div><div class="eyebrow">Risk reduction</div><h2 id="envelope-title">What a safety envelope must cover</h2></div><p>No universal set of acceleration limits guarantees concussion avoidance. A meaningful engineering envelope specifies the impacts the equipment is meant to handle and verifies its response across those conditions.</p></div>
+<div class="envelope">
+<div><h3>Prevent the impact</h3><p>Reduce exposure to falls and head contact. Use properly fitted, activity-appropriate, certified gear with coverage at the expected impact site. <a href="https://www.cdc.gov/heads-up/safety/">CDC helmet guidance ↗</a></p></div>
+<div><h3>Define the impact conditions</h3><p>Cover speed, angle, location, surface, body motion, and fit. Test the range of straight and oblique loads, including conditions that can exhaust liner clearance or sliding travel.</p></div>
+<div><h3>Verify the head response</h3><p>Measure translation and rotation under those conditions. Use independent tests to check transfer across speeds and sites. Quantifying concussion risk also requires applicable injury-outcome data. <a href="https://www.helmet.beam.vt.edu/">Virginia Tech Helmet Ratings ↗</a></p></div>
+</div>
+<aside><b>Where this study stops</b><p>The model explores rear loading under specific assumptions. Its ±5% target measures error against laboratory peaks. It cannot establish a 5% concussion risk or a concussion-safe speed, liner thickness, or helmet.</p></aside>
+</section>
+<section id="results">
+<div class="section-intro"><div><div class="eyebrow">Equipment comparison</div><h2>Helmet results by scenario</h2></div><p>Start with the seven direct rear fits or search the full catalog. Pin up to four records to see how their modeled response changes across scenarios.</p></div>
+<div class="result-context">
+<label>Scenario<select id="results-scenario"></select></label>
+<div><strong id="result-title"></strong><p id="result-description"></p></div>
+</div>
 <div class="filters"><label>Model or brand<input id="query" type="search" placeholder="Search all 943 records"></label>
 <label>Evidence<select id="group"><option value="">All records</option><option value="rear" selected>Direct rear fits</option><option value="transfer">Transferred estimates</option><option value="extra">Hypothetical loads</option></select></label>
 <label>Sport<select id="sport"><option value="">All sports</option></select></label>
-<label>Order by<select id="sort"><option value="key">Catalog</option><option value="name">Name</option><option value="g">Linear peak</option><option value="alpha">Angular acceleration</option><option value="omega">Angular speed</option></select></label></div>
+<label>Order by<select id="sort"><option value="key">Catalog</option><option value="name">Name</option><option value="g">Linear peak (low first)</option><option value="alpha">Angular acceleration (low first)</option><option value="omega">Angular speed (low first)</option></select></label></div>
 <div class="tools"><button id="all">All 943</button><button id="skate">Skate &amp; scooter</button><button id="bauer">RE-AKT</button><button id="direct">Rear fits</button><button id="download">Export CSV ↓</button></div>
 <div id="tray" hidden></div><div id="count" aria-live="polite"></div>
 <div id="cards"></div><button id="more">Show more</button>
 <details><summary>Which numbers can I compare?</summary>
-<p>The first three columns summarize eight hardwood simulations with the interface fixed. Each peak has its own median. Open a record to see a separate straight and twisting simulation run individually for that entry. The isolated drop removes the body and assumes 1.7272 m of free descent. Never combine the two scenarios into one score.</p>
-<p>Seven entries have direct rear calibration. Another 903 rely on earlier estimates, including family-level proxies. The other 33 use hypothetical loads only. A youth helmet is not scaled to fit an adult. The fencing mask has no modeled rear coverage. None of these results verify fit, certification, or the performance of a commercial slip system.</p></details></section>
-<section id="rotation"><div class="eyebrow">02 / Mechanics</div><h2>How much does sliding change?</h2>
-<p>Compare the same eight falls with a fixed interface and a hypothetical 12 mm sliding layer. Friction creates a turning moment. An off-center normal force can also turn the head, even with little friction.</p>
+<p>Compare the same metric within the same scenario. Adult equipment cards for straight and twisting falls show changes relative to the modeled uncovered rear under the same release conditions. Lower peaks describe lower modeled loading on a specific metric. They don’t establish an injury probability or an overall helmet ranking.</p>
+<p>Seven entries have direct rear calibration. Another 903 rely on transferred estimates, including family-level proxies. The other 33 use hypothetical adult loads and are excluded from equipment comparisons. The uncovered rear record models bare contact because the fencing mask offers no protection at the simulated strike point.</p>
+<p>Angular speed is the fastest modeled rotation during loaded contact. Angular acceleration is the fastest change in rotation. The two can move in different directions.</p></details></section>
+<section id="rotation"><div class="eyebrow">Interface sensitivity</div><h2>Sliding changes the load</h2>
+<p>Compare the same eight falls with a fixed interface and a hypothetical 12 mm sliding layer. A smaller torque from friction can coexist with a turning moment from the normal force and rotation already present before contact.</p>
+<p class="finding">Across 2,336 matched runs, the median paired change was <b>−2.52% in peak angular acceleration</b> and <b>+2.01% in peak angular speed</b>. Only one pair reduced both. <a href="rotation-fixed.csv">Fixed runs</a> · <a href="rotation-slip.csv">Sliding runs</a></p>
 <label>Inspect a record<select id="pick"></select></label>
 <div id="plot"></div>
 <p>Each pair uses identical anatomy, release and floor inputs. The sliding layer is a sensitivity test. A helmet name containing MIPS does not establish its friction, available travel or rotational performance.</p></section>
-<section id="checks"><div class="eyebrow">03 / Evidence</div><h2>Did the predictions meet ±5%?</h2>
+<section id="checks"><div class="eyebrow">Evidence</div><h2>How closely did the model match the lab?</h2>
 <p>Compare the faster test with an estimate made from the slower test. The linear check uses a compression model. The angular checks use simple speed scaling and cannot validate the sliding layer.</p>
 <div id="checksums"></div>
 <label>Laboratory comparison<select id="metric"><option value="acceleration">Peak angular acceleration · rad/s²</option><option value="speed">Peak angular speed · rad/s</option><option value="fixed-angle">Fixed-angle alternative · rad/s²</option><option value="linear">Peak linear acceleration · g</option></select></label>
 <div id="errorplot"></div>
-<p>Repeated sizes and tests share designs. These are retrospective checks. The laboratory data come from <a href="https://doi.org/10.3390/biomechanics4030034">short-track helmet tests</a> and <a href="https://www.trl.co.uk/uploads/trl/documents/PPR186.pdf">TRL flat drops</a>. The rear checks omit oblique impacts.</p></section>
-<section id="methods"><div class="eyebrow">04 / Reproduce</div><h2>Methods and downloads</h2>
+<p>Repeated sizes and tests share designs. These are retrospective checks. The laboratory data come from <a href="https://doi.org/10.3390/biomechanics4030034">short-track helmet tests</a> and <a href="https://www.trl.co.uk/uploads/trl/documents/PPR186.pdf">TRL flat drops</a>. These rear checks omit oblique impacts. Earlier held-out oblique tests also failed to reproduce the observed helmet ordering, so clinical rankings were withdrawn.</p></section>
+<section id="methods"><div class="eyebrow">Reproduction</div><h2>Methods and downloads</h2>
 <div class="links">
 <div><h3>Fall model</h3><a href="Comparison.html">12 motion-capture trials</a><a href="Cervical.html">Segmented neck</a><a href="Cervical-model.html">Cervical equations</a><a href="Model.html">Body and tissue equations</a><a href="bare.html">Bare head</a><a href="surfaces.html">Surface models</a></div>
 <div><h3>Data files</h3><a href="rotation-summary.csv">All 943 records</a><a href="records.csv">Per-record runs</a><a href="rotation-fixed.csv">Fixed interface</a><a href="rotation-slip.csv">Sliding interface</a><a href="angular-check.csv">Angular checks</a><a href="bench-audit.csv">Linear checks</a></div>
 <div><h3>Earlier research</h3><a href="handoff.html">Engineering handoff</a><a href="Screen.html">Earlier 910-entry comparison</a><a href="archive.html">Historical atlas and sources</a><a href="review.html">Model audit</a><a href="https://github.com/pnathan/rink-safety">Code on GitHub</a></div></div></section>
-</div></main><footer><div class="wrap">Rink Safety &nbsp; / &nbsp; Research model · No clinical or equipment certification claims <a href="#top">Back to top ↑</a></div></footer>
+</div></main><footer><div class="wrap">Rink Safety &nbsp; / &nbsp; Rear impact research <a href="#top">Back to top ↑</a></div></footer>
 <script>const source=/*DATA*/;
-/*APP*/</script></body></html>
+/*APP*/
+/*SIMULATION*/</script></body></html>

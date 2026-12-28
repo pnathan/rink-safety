@@ -6,7 +6,7 @@ Research into backward falls and rear impacts on hardwood. The site includes the
 
 ## Build the site
 
-Run `make site` from the repository root with GNU Make and a C++20 compiler, then open [the research site](_site/index.html). The C++ builder assembles the current 943-record site and the earlier atlas from checked-in results and publishes the linked reports. All pages work offline. Use `SITE_DIR=path` to choose an output directory.
+Run `make site` from the repository root with GNU Make and a C++20 compiler, then open [the research site](_site/index.html). The C++ builder assembles the current 943-record site and the earlier atlas from checked-in results and publishes the linked reports. The landing page links four scrubbable schematics to scenario-specific results. The animations show the contact sequence at an illustrative pace. The values come from the checked-in solver outputs. All pages work offline. Use `SITE_DIR=path` to choose an output directory.
 
 Every push to `main` builds and publishes the site through GitHub Actions. To publish manually, run the workflow on `main` with **publish** enabled.
 
