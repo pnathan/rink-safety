@@ -127,7 +127,7 @@ function drawScene() {
  show('scene-slide', sliding);
  show('scene-turn', twisting ? stageIndex >= 1 : !drop && contact);
  show('scene-contact', contact);
- show('scene-friction', !drop);
+ show('scene-friction', contact && !drop);
  show('scene-body-contact', !drop && stageIndex === 2);
  $('scene-surface').textContent = drop ? 'RIGID SUPPORT' : 'HARDWOOD';
  const stage = stages[key][stageIndex];

@@ -65,7 +65,7 @@ function scenarioValues(r) {
   const value = r[field];
   if (!Number.isFinite(value)) return {value: null, change: null};
   const reference = selectedScenario === 'slide' ? (!special(r) ? r[['g','alpha','omega'][i]] : null) : bare[field];
-  const change = r !== bare && reference ? 100 * (value / reference - 1) : null;
+  const change = !special(r) && reference ? 100 * (value / reference - 1) : null;
   return {value, change};
  });
 }
@@ -120,8 +120,10 @@ function render() {
  $('result-description').textContent = scenario.basis;
  filtered=db.list.filter(r=>(!term||(r.name+' '+r.key).toLowerCase().includes(term))&&(!sport||sport===r.sport)&&(!group||(group==='extra'?special(r):r.group===group)));
  if(k==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
- if(sortField) filtered.sort((a,b)=>Number(special(a))-Number(special(b))||
-  (a[sortField] ?? Infinity)-(b[sortField] ?? Infinity));
+ if(sortField) filtered.sort((a,b)=>{
+  if(special(a) || special(b)) return Number(special(a))-Number(special(b));
+  return (a[sortField] ?? Infinity)-(b[sortField] ?? Infinity);
+ });
  $('count').textContent=filtered.length+' records · '+filtered.filter(special).length+' hypothetical · '+scenario.label;
  $('cards').innerHTML=filtered.slice(0,limit).map(card).join('')||'<p>No matches. Choose All 943 to clear filters.</p>';
  $('more').hidden=filtered.length<=limit;
