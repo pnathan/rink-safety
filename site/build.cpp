@@ -85,13 +85,15 @@ std::string screen_page() {
 void publish(const fs::path& directory, std::string_view name, std::string page) {
     constexpr std::string_view navigation = R"HTML(
 <div role="navigation" aria-label="Research pages" style="padding:1rem;text-align:center">
-<a href="index.html">Current research</a> · <a href="archive.html">Earlier atlas</a> ·
+<a href="index.html">Impact simulator</a> · <a href="archive.html">Earlier atlas</a> ·
 <a href="Comparison.html">Descent validation</a> · <a href="Cervical.html">Cervical model</a>
 </div>
 )HTML";
-    auto closing = page.rfind("</body>");
-    if (closing == std::string::npos) closing = page.rfind("</html>");
-    page.insert(closing == std::string::npos ? page.size() : closing, navigation);
+    if (name != "index.html") {
+        auto closing = page.rfind("</body>");
+        if (closing == std::string::npos) closing = page.rfind("</html>");
+        page.insert(closing == std::string::npos ? page.size() : closing, navigation);
+    }
     const auto path = directory / name;
     std::ofstream output(path, std::ios::binary);
     output << page;
@@ -128,6 +130,7 @@ int main(int argc, char** argv) try {
     insert_value(current, "/*STYLE*/", read("atlas/site.css"));
     insert_value(current, "/*DATA*/", data);
     insert_value(current, "/*APP*/", read("atlas/site.js"));
+    insert_value(current, "/*SIMULATION*/", read("atlas/simulation.js"));
     publish(directory, "index.html", std::move(current));
     publish(directory, "archive.html", std::move(atlas));
     publish(directory, "Screen.html", std::move(screen));

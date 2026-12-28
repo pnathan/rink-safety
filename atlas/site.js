@@ -15,7 +15,7 @@ const list=source.inventory.map(r=>{
  assert(r.kind<0?extra.has(r.key):!!b);
  if(b)assert(Math.abs(q.g-b.g_median)<.05);
  const {name,sport,key,evidence,url,mass,h,origin}=r;
- return {name,sport,key,evidence,url,mass,h,origin,...extra.get(key),...q,profile:b?.profile,drop:b?.drop_mid,second:b?.two_speed_drop_g};
+ return {name,sport,key,evidence,url,mass,h,origin,...extra.get(key),...q,profile:b?.profile,drop:b?.drop_mid,dropLow:b?.drop_low,dropHigh:b?.drop_high,second:b?.two_speed_drop_g};
 });
 assert(list.length===943);
 const db={list,checks:csv('angular-check'),lab:csv('bench-audit')};
@@ -28,26 +28,120 @@ const warning=r=>special(r)?'<p class="warn">Hypothetical adult load only · '+t
 const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 for(const sport of [...new Set(db.list.map(r=>r.sport))].sort())$('sport').add(new Option(sport,sport));
 for(const r of [...db.list].sort((a,b)=>a.name.localeCompare(b.name)))$('pick').add(new Option(r.name+' · '+r.key,r.key));
-function card(r){
- const link=r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer">Source record ↗</a>':'No product source';
- const pair=table(['Individual run','g','rad/s²','rad/s'],['straight','twist'].map(k=>[k==='twist'?'Twisting':'Straight',fixed(r[k+'_g']),fmt(r[k+'_alpha']),fixed(r[k+'_omega'])]));
- const action=special(r)?'<button data-view="'+r.key+'">Inspect</button>':'<button data-pin="'+r.key+'" aria-pressed="'+pin.has(r.key)+'" class="'+(pin.has(r.key)?'active':'')+'">'+(pin.has(r.key)?'Remove':'+ Compare')+'</button>';
- return '<article><div class="row"><div><small>'+esc(r.sport)+' · '+r.key+'</small><h3>'+esc(r.name)+'</h3><small class="tags">'+type(r)+'</small></div><div><small>Linear · g</small><strong>'+fmt(r.g)+'</strong></div><div><small>Angular · rad/s²</small><strong>'+fmt(r.alpha)+'</strong></div><div><small>Speed · rad/s</small><strong>'+fixed(r.omega)+'</strong></div>'+action+'</div>'+warning(r)+'<details><summary>Individual runs and assumptions</summary>'+pair+
- '<p>'+esc(r.evidence)+' · '+(r.profile!=null?'Profile '+r.profile+' · ':'')+r.mass+' g mass ('+r.origin+') · '+r.h+' mm assumed clearance.</p>'+
- (r.drop?'<p>Isolated drop · '+fmt(r.drop)+' g'+(r.second?' / '+fmt(r.second)+' g using both test speeds':'')+'</p>':'')+
- '<div class="line"><button data-view="'+r.key+'">View rotation ↓</button>'+link+'</div></details></article>';
+const scenarios = {
+ straight: {
+  label: 'Straight fall',
+  description: 'No imposed twist. The body hits hardwood first, then the rear of the head contacts the floor.',
+  basis: 'Individual hardwood run · draw 1 · fixed interface. Changes are against the uncovered rear case.',
+  fields: ['straight_g', 'straight_alpha', 'straight_omega']
+ },
+ twist: {
+  label: 'Twisting fall',
+  description: 'The model applies a twist before contact. The rotating torso and neck change how the head reaches the floor.',
+  basis: 'Individual hardwood run · draw 1 · fixed interface with imposed twist. Changes are against the uncovered rear case.',
+  fields: ['twist_g', 'twist_alpha', 'twist_omega']
+ },
+ slide: {
+  label: 'Sliding layer',
+  description: 'After rear contact, a hypothetical interface can slide tangentially until its 12 mm travel is used.',
+  basis: 'Sliding medians versus fixed medians across eight matched straight and twisting falls. The 12 mm layer is an assumed interface, independent of the product design.',
+  fields: ['slip_g', 'slip_alpha', 'slip_omega']
+ },
+ drop: {
+  label: 'Isolated drop',
+  description: 'An isolated head drops 1.7272 m and reaches about 5.82 m/s before rear contact with rigid support.',
+  basis: 'Isolated drop estimates use a separate linear contact model. The reported range comes from a parameter sweep. Angular outputs are unavailable. Transfers retain their earlier drop estimates.',
+  fields: ['drop']
+ }
+};
+const metrics = ['Linear · g', 'Angular acceleration · rad/s²', 'Angular speed · rad/s'];
+const bare = db.list.find(r => r.group === 'uncovered');
+let selectedScenario = 'straight';
+let filtered = [], limit = 12;
+
+function scenarioValues(r) {
+ const {fields} = scenarios[selectedScenario];
+ return fields.map((field, i) => {
+  const value = r[field];
+  if (!Number.isFinite(value)) return {value: null, change: null};
+  const reference = selectedScenario === 'slide' ? (!special(r) ? r[['g','alpha','omega'][i]] : null) : bare[field];
+  const change = r !== bare && reference ? 100 * (value / reference - 1) : null;
+  return {value, change};
+ });
 }
-let filtered=[],limit=12;
-function render(){
+
+function changeText(change) {
+ if (change == null) return '';
+ return (change > 0 ? '+' : change < 0 ? '−' : '') + fixed(Math.abs(change)) + '%';
+}
+
+function displayValue(value, i) {
+ return value == null ? '—' : i === 1 ? fmt(value) : fixed(value);
+}
+
+function scenarioNote(r) {
+ if (selectedScenario === 'drop') {
+  if (!r.drop) return 'No isolated-drop estimate for this record.';
+  return 'Parameter range ' + fixed(r.dropLow) + '–' + fixed(r.dropHigh) + ' g.' +
+   (r.second ? ' Alternative two-speed fit: ' + fixed(r.second) + ' g.' : '');
+ }
+ if (selectedScenario === 'slide') {
+  if (r === bare) return 'No rear interface. Both configurations use bare contact.';
+  return 'Median travel used: ' + fixed(r.travel_mm) + ' of 12 mm.';
+ }
+ if (r === bare) return 'Reference case for the modeled change in peak head motion.';
+ const other = selectedScenario === 'straight' ? 'twist' : 'straight';
+ return 'Same record in the ' + scenarios[other].label.toLowerCase() + ': ' +
+  fixed(r[other+'_g']) + ' g · ' + fmt(r[other+'_alpha']) + ' rad/s² · ' + fixed(r[other+'_omega']) + ' rad/s.';
+}
+
+function card(r) {
+ const link = r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noreferrer">Source record ↗</a>' : 'No product source';
+ const action = special(r) ? '<button data-view="'+r.key+'">Inspect</button>' :
+  '<button data-pin="'+r.key+'" aria-pressed="'+pin.has(r.key)+'" class="'+(pin.has(r.key)?'active':'')+'">'+(pin.has(r.key)?'Remove':'+ Compare')+'</button>';
+ const values = scenarioValues(r).map(({value,change}, i) =>
+  '<div class="result-metric"><small>'+metrics[i]+'</small><strong>'+displayValue(value,i)+'</strong>'+
+  (change == null ? '' : '<small class="change">'+changeText(change)+'</small>')+'</div>').join('');
+ return '<article><div class="row'+(selectedScenario === 'drop'?' drop-row':'')+'"><div><small>'+esc(r.sport)+' · '+r.key+'</small><h3>'+esc(r.name)+'</h3><small class="tags">'+type(r)+'</small></div>'+
+  values+action+'</div>'+warning(r)+'<p class="scenario-note">'+scenarioNote(r)+'</p><details><summary>Evidence and assumptions</summary>'+
+  '<p>'+esc(r.evidence)+' · '+(r.profile!=null?'Profile '+r.profile+' · ':'')+r.mass+' g mass ('+esc(r.origin)+') · '+r.h+' mm assumed clearance.</p>'+
+  '<div class="line"><button data-view="'+r.key+'">View rotation ↓</button>'+link+'</div></details></article>';
+}
+
+function comparisonCell({value, change}, i) {
+ return displayValue(value,i)+(change == null?'':' <small class="change">'+changeText(change)+'</small>');
+}
+
+function render() {
  const term=$('query').value.toLowerCase().trim(),sport=$('sport').value,group=$('group').value,k=$('sort').value;
+ const scenario = scenarios[selectedScenario];
+ const sortField = scenario.fields[['g','alpha','omega'].indexOf(k)];
+ $('result-title').textContent = scenario.label;
+ $('result-description').textContent = scenario.basis;
  filtered=db.list.filter(r=>(!term||(r.name+' '+r.key).toLowerCase().includes(term))&&(!sport||sport===r.sport)&&(!group||(group==='extra'?special(r):r.group===group)));
- if(k!=='key')filtered.sort((a,b)=>k==='name'?a.name.localeCompare(b.name):Number(special(a))-Number(special(b))||a[k]-b[k]);
- $('count').textContent=filtered.length+' records · '+filtered.filter(special).length+' hypothetical · Fixed interface medians';
+ if(k==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sortField) filtered.sort((a,b)=>Number(special(a))-Number(special(b))||
+  (a[sortField] ?? Infinity)-(b[sortField] ?? Infinity));
+ $('count').textContent=filtered.length+' records · '+filtered.filter(special).length+' hypothetical · '+scenario.label;
  $('cards').innerHTML=filtered.slice(0,limit).map(card).join('')||'<p>No matches. Choose All 943 to clear filters.</p>';
  $('more').hidden=filtered.length<=limit;
  $('tray').hidden=!pin.size;
- $('tray').innerHTML='<div class="line"><h3>Comparison · fixed interface</h3><button id="clear">Clear</button></div>'+table(['Model','g','rad/s²','rad/s','Isolated g'],[...pin].map(id=>{const r=byKey.get(id);return [esc(r.name)+' · '+id,fmt(r.g),fmt(r.alpha),fixed(r.omega),fmt(r.drop)]}));
+ $('tray').innerHTML='<div class="line"><h3>Comparison · '+scenario.label+'</h3><button id="clear">Clear</button></div>'+
+  table(['Model',...metrics.slice(0,scenario.fields.length)],[...pin].map(id=>{
+   const r=byKey.get(id);
+   return [esc(r.name)+' · '+id,...scenarioValues(r).map(comparisonCell)];
+  }));
  for(const b of document.querySelectorAll('[data-pin]'))b.disabled=pin.size>=4&&!pin.has(b.dataset.pin);
+}
+
+function selectScenario(key) {
+ selectedScenario = key;
+ $('results-scenario').value = key;
+ for (const option of $('sort').options) {
+  option.disabled = key === 'drop' && ['alpha','omega'].includes(option.value);
+ }
+ if ($('sort').selectedOptions[0].disabled) $('sort').value = 'key';
+ render();
 }
 function view(group='',sport='',term=''){
  $('group').value=group;$('sport').value=sport;$('query').value=term;limit=12;render();
@@ -58,7 +152,7 @@ for(const id of ['sport','group','sort'])$(id).onchange=()=>{if(id==='sport'&&$(
 $('more').onclick=()=>{limit+=50;render()};
 $('results').onclick=e=>{
  const {pin:id,view:v}=e.target.dataset;
- if(id){pin.has(id)?pin.delete(id):pin.add(id);render()}
+ if(id){pin.has(id)?pin.delete(id):pin.add(id);render();document.querySelector('[data-pin="'+id+'"]')?.focus()}
  if(e.target.id==='clear'){pin.clear();render()}
  if(v){$('pick').value=v;plot();location.hash='rotation';$('rotation').scrollIntoView()}
 };
